@@ -12,7 +12,6 @@ import Impact from './sections/Impact';
 import Projects from './sections/Projects';
 import Skills from './sections/Skills';
 import Experience from './sections/Experience';
-import Publications from './sections/Publications';
 import Contact from './sections/Contact';
 
 export default function App() {
@@ -38,7 +37,6 @@ export default function App() {
         <Projects />
         <Skills />
         <Experience />
-        <Publications />
         <Contact />
       </main>
 

@@ -4,11 +4,16 @@
  */
 
 export const siteConfig = {
-  name: "Full Stack Developer",
-  shortName: "Developer",
-  role: "Full Stack Developer",
+  name: "Haripriyan",
+  shortName: "Haripriyan",
+  role: "Full Stack Developer Intern",
+  company: "Techcess Infotech Solutions",
+  location: "Madurai, India",
   status: "Available for new opportunities",
-  bio: "Passionate Full Stack Developer with hands-on experience designing, developing, and deploying modern web applications across frontend technologies, backend services, databases, and user-centric UI/UX design.",
+  resumeUrl: "/resume.pdf",
+  hasResumeAsset: false, // Set to true once resume.pdf is placed in public/
+  portraitImage: null, // Set to image path (e.g. "/assets/portrait.jpg") once provided
+  bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
   
   socials: {
     github: "https://github.com/",
@@ -24,7 +29,6 @@ export const siteConfig = {
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
-    { label: "Publications", href: "#publications" },
   ],
 
   impactMetrics: [

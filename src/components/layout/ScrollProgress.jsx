@@ -32,10 +32,10 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2.5px] z-[1000] origin-left pointer-events-none transition-transform duration-75"
+      className="fixed top-0 left-0 right-0 h-[1.5px] z-[1000] origin-left pointer-events-none transition-transform duration-75"
       style={{
         background: 'linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%)',
-        boxShadow: '0 0 10px rgba(167, 139, 250, 0.4)',
+        boxShadow: '0 0 8px rgba(167, 139, 250, 0.35)',
         transform: `scaleX(${progress})`,
       }}
     />
