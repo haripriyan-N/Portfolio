@@ -60,14 +60,15 @@ export default function Header() {
       {/* Desktop Floating Pill Navbar (Screens >= 768px) */}
       <div className="fixed top-4 inset-x-0 z-[999] hidden md:flex justify-center pointer-events-none px-4 transition-all duration-300">
         <nav
-          className="pointer-events-auto flex items-center gap-1.5 px-3 py-2 backdrop-blur-xl rounded-full max-w-full overflow-x-auto no-scrollbar transition-all duration-300 shadow-md"
+          className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 backdrop-blur-xl rounded-full max-w-full overflow-x-auto no-scrollbar transition-all duration-300 shadow-md"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border)',
             boxShadow: isScrolled
-              ? '0 14px 44px rgba(0, 0, 0, 0.22)'
-              : '0 8px 32px rgba(0, 0, 0, 0.12)',
-            minHeight: '52px',
+              ? '0 12px 36px rgba(0, 0, 0, 0.2)'
+              : '0 6px 24px rgba(0, 0, 0, 0.1)',
+            height: '46px',
+            minHeight: '46px',
           }}
           aria-label="Main Navigation"
         >
@@ -79,7 +80,7 @@ export default function Header() {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="relative px-4 py-2 rounded-full text-[13.5px] font-medium whitespace-nowrap transition-colors hover:opacity-95"
+                className="relative px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors hover:opacity-95"
                 style={{
                   color: isActive ? 'var(--text)' : 'var(--text-dim)',
                 }}
@@ -99,7 +100,7 @@ export default function Header() {
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
-            className="px-4.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-transform hover:scale-[1.02] active:scale-95 ml-1.5"
+            className="shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-[13px] font-semibold transition-transform hover:scale-[1.02] active:scale-95 ml-1 inline-flex items-center justify-center min-w-[85px] leading-normal"
             style={{
               background: 'var(--text)',
               color: 'var(--bg)',
@@ -109,14 +110,14 @@ export default function Header() {
           </a>
 
           {/* Separator */}
-          <span className="mx-1 h-5 w-px" style={{ background: 'var(--border)' }} />
+          <span className="mx-0.5 h-4 w-px shrink-0" style={{ background: 'var(--border)' }} />
 
           {/* Theme Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="grid place-items-center w-9 h-9 rounded-full transition-all hover:scale-105 active:scale-95 cursor-pointer ml-0.5"
+            className="grid place-items-center w-8 h-8 rounded-full shrink-0 transition-all hover:scale-105 active:scale-95 cursor-pointer ml-0.5"
             style={{
               background: 'var(--surface)',
               border: '1px solid var(--border)',

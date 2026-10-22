@@ -12,7 +12,7 @@ export const siteConfig = {
   status: "Available for new opportunities",
   resumeUrl: "/resume.pdf",
   hasResumeAsset: false, // Set to true once resume.pdf is placed in public/
-  portraitImage: null, // Set to image path (e.g. "/assets/portrait.jpg") once provided
+  portraitImage: "/hari.jpg",
   bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
   
   socials: {

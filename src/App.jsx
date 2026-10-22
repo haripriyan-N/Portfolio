@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ThemeProvider } from './hooks/useTheme';
 import ScrollProgress from './components/layout/ScrollProgress';
 import Header from './components/layout/Header';
@@ -15,6 +15,29 @@ import Experience from './sections/Experience';
 import Contact from './sections/Contact';
 
 export default function App() {
+  // Global subtle cursor-follow spotlight on desktop devices
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFinePointer) return;
+
+    let ticking = false;
+    const handlePointerMove = (e) => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+          document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, []);
+
   return (
     <ThemeProvider>
       {/* Ambient Radial Background Glow */}
@@ -22,6 +45,9 @@ export default function App() {
 
       {/* Subtle Noise Texture Overlay */}
       <div className="noise" aria-hidden="true" />
+
+      {/* Global Cursor Follow Spotlight */}
+      <div className="cursor-spotlight" aria-hidden="true" />
 
       {/* Top Scroll Reading Progress */}
       <ScrollProgress />
