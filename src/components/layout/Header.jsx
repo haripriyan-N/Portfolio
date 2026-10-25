@@ -3,7 +3,9 @@ import { Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../config/site';
 
-export default function Header() {
+export default function Header({ isHidden = false }) {
+  if (isHidden) return null;
+
   const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

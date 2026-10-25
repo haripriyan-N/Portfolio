@@ -1,9 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { ThemeProvider } from './hooks/useTheme';
 import ScrollProgress from './components/layout/ScrollProgress';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import RightScrollControls from './components/common/RightScrollControls';
+import ResumeModal from './components/common/ResumeModal';
+import ProjectModal from './components/common/ProjectModal';
+import { siteConfig } from './config/site';
 
 // Sections
 import Hero from './sections/Hero';
@@ -15,6 +18,24 @@ import Experience from './sections/Experience';
 import Contact from './sections/Contact';
 
 export default function App() {
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const resumeTriggerRef = useRef(null);
+
+  const isAnyModalOpen = isResumeOpen || Boolean(selectedProject);
+
+  const handleOpenResume = (buttonRef) => {
+    if (buttonRef?.current) {
+      resumeTriggerRef.current = buttonRef.current;
+    } else if (buttonRef) {
+      resumeTriggerRef.current = buttonRef;
+    }
+    setIsResumeOpen(true);
+  };
+
+  const handleCloseResume = () => {
+    setIsResumeOpen(false);
+  };
   // Global subtle ambient pointer-follow glow across the entire page
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -95,15 +116,15 @@ export default function App() {
       {/* Top Scroll Reading Progress */}
       <ScrollProgress />
 
-      {/* Floating Pill Sticky Navigation Header */}
-      <Header />
+      {/* Floating Pill Sticky Navigation Header (Completely hidden while any modal is open) */}
+      {!isAnyModalOpen && <Header isHidden={isAnyModalOpen} />}
 
       {/* Main Portfolio Sections */}
       <main className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 relative z-10">
-        <Hero />
+        <Hero onOpenResume={handleOpenResume} />
         <About />
         <Impact />
-        <Projects />
+        <Projects onSelectProject={(project, triggerEl) => setSelectedProject({ project, triggerEl })} />
         <Skills />
         <Experience />
         <Contact />
@@ -114,6 +135,23 @@ export default function App() {
 
       {/* Right Side Scroll Controls (Back to top with progress) */}
       <RightScrollControls />
+
+      {/* Resume Viewer Modal */}
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={handleCloseResume}
+        resumeUrl={siteConfig.resumeUrl}
+        hasResumeAsset={siteConfig.hasResumeAsset}
+        triggerRef={resumeTriggerRef}
+      />
+
+      {/* Project Details Modal */}
+      <ProjectModal
+        project={selectedProject?.project}
+        isOpen={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
+        triggerEl={selectedProject?.triggerEl}
+      />
     </ThemeProvider>
   );
 }

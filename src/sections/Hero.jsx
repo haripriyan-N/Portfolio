@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
-import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText, AlertCircle } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import ResumeModal from '../components/common/ResumeModal';
 
-export default function Hero() {
-  const [showResumeNotice, setShowResumeNotice] = useState(false);
+export default function Hero({ onOpenResume }) {
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [isPhotoHovered, setIsPhotoHovered] = useState(false);
+  const resumeButtonRef = useRef(null);
 
   const handleResumeClick = () => {
-    if (siteConfig.hasResumeAsset && siteConfig.resumeUrl) {
-      window.open(siteConfig.resumeUrl, '_blank', 'noopener,noreferrer');
+    if (onOpenResume) {
+      onOpenResume(resumeButtonRef);
     } else {
-      setShowResumeNotice(true);
-      setTimeout(() => setShowResumeNotice(false), 4500);
+      setIsResumeOpen(true);
     }
   };
 
@@ -65,7 +66,7 @@ export default function Hero() {
             {/* Primary: Get in Touch */}
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
                 background: 'var(--text)',
                 color: 'var(--bg)',
@@ -81,9 +82,10 @@ export default function Hero() {
 
             {/* Secondary: View Resume */}
             <button
+              ref={resumeButtonRef}
               type="button"
               onClick={handleResumeClick}
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-sm"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border-strong)',
@@ -94,21 +96,6 @@ export default function Hero() {
               <FileText size={16} className="opacity-75 transition-transform group-hover:scale-105" />
               <span>View Resume</span>
             </button>
-
-            {/* Non-intrusive Resume Notice when asset is pending */}
-            {showResumeNotice && (
-              <div
-                className="absolute -bottom-14 left-0 text-[12px] font-mono px-3 py-1.5 rounded-lg flex items-center gap-2 z-20 shadow-md backdrop-blur-md"
-                style={{
-                  background: 'var(--surface-2)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text)',
-                }}
-              >
-                <AlertCircle size={14} className="text-amber-400" />
-                <span>Resume PDF will be available shortly. Please get in touch below!</span>
-              </div>
-            )}
           </div>
 
           {/* Social Links */}
@@ -116,9 +103,9 @@ export default function Hero() {
             <a
               href={siteConfig.socials.github}
               target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub Profile"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Github size={18} />
             </a>
@@ -126,17 +113,17 @@ export default function Hero() {
             <a
               href={siteConfig.socials.linkedin}
               target="_blank"
-              rel="noreferrer noopener"
-              aria-label="LinkedIn Profile"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Linkedin size={18} />
             </a>
 
             <a
-              href="#contact"
-              aria-label="Send an Email"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
+              href={siteConfig.socials.email}
+              aria-label="Send email"
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Mail size={18} />
             </a>
@@ -237,13 +224,24 @@ export default function Hero() {
                   CURRENTLY
                 </div>
                 <div className="text-[13px] font-semibold mt-0.5 text-[var(--text)] truncate">
-                  FSD Intern · Techcess Infotech
+                  FSD 1 · Techcess Infotech
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Resume Viewer Modal (Fallback when Hero is used without App-level state) */}
+      {!onOpenResume && (
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+          resumeUrl={siteConfig.resumeUrl}
+          hasResumeAsset={siteConfig.hasResumeAsset}
+          triggerRef={resumeButtonRef}
+        />
+      )}
     </section>
   );
 }

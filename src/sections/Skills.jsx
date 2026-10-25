@@ -47,7 +47,7 @@ export default function Skills() {
               {group.items.map((item, idx) => (
                 <li
                   key={idx}
-                  className="py-2 text-[14px] transition-colors"
+                  className="py-2 text-[14px] leading-snug break-words transition-colors"
                   style={{
                     color: 'var(--text-dim)',
                     borderBottom: idx !== group.items.length - 1 ? '1px dashed var(--border)' : 'none',

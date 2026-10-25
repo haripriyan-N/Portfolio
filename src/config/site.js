@@ -11,14 +11,14 @@ export const siteConfig = {
   location: "Madurai, India",
   status: "Available for new opportunities",
   resumeUrl: "/resume.pdf",
-  hasResumeAsset: false, // Set to true once resume.pdf is placed in public/
+  hasResumeAsset: true,
   portraitImage: "/hari.jpg",
   bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
 
   socials: {
-    github: "https://github.com/",
-    linkedin: "https://linkedin.com/",
-    email: "contact@example.com",
+    github: "https://github.com/haripriyan-N",
+    linkedin: "https://www.linkedin.com/in/haripriyan-",
+    email: "mailto:classyharii@gmail.com",
     whatsapp: "",
   },
 
@@ -91,34 +91,119 @@ export const siteConfig = {
 
   projects: [
     {
-      id: "modern-ecommerce",
-      title: "Interactive Full-Stack Web App",
+      id: "vayzo",
+      title: "Vayzo Admin Dashboard",
+      badge: "Vayzo",
       description:
-        "A feature-rich modern web application featuring client-side state management, responsive product grids, dynamic routing, and seamless API integrations.",
-      tags: ["React", "Vite", "Tailwind CSS", "REST API"],
-      githubUrl: "https://github.com/",
+        "A modern React administrative operations platform for managing users, delivery logistics, orders, and real-time transaction workflows.",
+      fullDescription:
+        "Vayzo Admin is a comprehensive operational dashboard built with modern React tooling. It provides platform administrators with centralized control over merchant and user operations, delivery partner aggregation, order dispatch workflows, transaction reporting, and real-time analytics. Engineered with responsive desktop and mobile navigation, token authorization, and Recharts data visualization.",
+      tags: ["React", "Vite", "Tailwind CSS", "REST API", "Recharts"],
+      highlights: [
+        "Real-time operations tracking for orders and delivery dispatches",
+        "Interactive financial analytics and transaction metrics with Recharts",
+      ],
+      githubUrl: "https://github.com/haripriyan-N/Vayzo_Project",
       liveUrl: "",
+      image: "/vayzo-dashboard.jpeg",
       gradient: "from-violet-500 to-indigo-600",
+      features: [
+        "Real-time operational dashboard for tracking orders, dispatches, and delivery status",
+        "Interactive financial analytics and transaction metrics with Recharts",
+        "Collapsible responsive navigation optimized for desktop, tablet, and mobile devices",
+        "Partner aggregation workflows and dynamic REST API integrations",
+      ],
     },
     {
-      id: "developer-portfolio",
-      title: "Production Developer Portfolio",
+      id: "portfolio",
+      title: "Personal Developer Portfolio",
+      badge: "Portfolio",
       description:
-        "A bespoke, accessible personal developer portfolio with dynamic dark/light themes, scroll progress, responsive layout, and EmailJS Gmail delivery.",
-      tags: ["React", "Tailwind CSS", "EmailJS", "Vite"],
-      githubUrl: "https://github.com/",
-      liveUrl: "#",
+        "An accessible, high-performance developer portfolio featuring dark/light themes, smooth section transitions, and an interactive PDF viewer.",
+      fullDescription:
+        "A production-ready personal developer portfolio built from scratch with React, Vite, and Tailwind CSS. Highlights include WCAG-compliant accessible design, dynamic dark and light mode adaptation, interactive timeline component, client-side contact delivery via EmailJS, and an embedded PDF resume modal viewer.",
+      tags: ["React", "Vite", "Tailwind CSS", "EmailJS", "Lucide React"],
+      highlights: [
+        "Custom CSS design token system with fluid dark and light themes",
+        "Accessible keyboard-trapped PDF Resume viewer modal",
+      ],
+      githubUrl: "https://github.com/haripriyan-N/Portfolio",
+      liveUrl: "https://haripriyan.vercel.app/",
       gradient: "from-pink-500 to-purple-600",
+      features: [
+        "Fluid dark and light theme switching with custom CSS token design system",
+        "Interactive and accessible PDF Resume modal viewer with keyboard focus trap",
+        "Integrated EmailJS contact form with client-side validation and feedback",
+        "Dynamic scroll progress indicator and reading bar tracking",
+      ],
     },
     {
-      id: "management-dashboard",
-      title: "Operations & Analytics Dashboard",
+      id: "prompt-collection",
+      title: "Prompt Collection Platform",
+      badge: "Prompt Collection",
       description:
-        "Centralized management interface with interactive charts, responsive data tables, filtering capabilities, and optimized API data fetching.",
-      tags: ["React", "JavaScript", "CSS3", "REST APIs"],
-      githubUrl: "https://github.com/",
+        "A categorized prompt discovery and curation web platform with dynamic search and responsive image gallery workflows.",
+      fullDescription:
+        "A web application designed and developed to organize, filter, and discover creative prompts across varied visual categories. Built with PHP backend processing, MySQL data storage, and dynamic JavaScript search filtering, enabling quick access and inspiration for creative designers and developers.",
+      tags: ["PHP", "MySQL", "JavaScript", "Bootstrap", "CSS3"],
+      highlights: [
+        "Dynamic PHP backend with MySQL prompt categorization",
+        "Client-side prompt search with instant category filtering",
+      ],
+      githubUrl: "",
       liveUrl: "",
+      image: "/prompt-collection.png",
       gradient: "from-blue-500 to-emerald-500",
+      features: [
+        "Categorized directory covering multiple creative prompt genres",
+        "Real-time client-side prompt search and content filtering",
+        "Dynamic PHP templating and database query management",
+        "Mobile-first responsive grid layout with custom image card previews",
+      ],
+    },
+    {
+      id: "my-projects",
+      title: "Developer Coding Repository",
+      badge: "My Projects",
+      description:
+        "A structured collection of hands-on algorithmic implementations, UI experiments, and frontend development exercises.",
+      fullDescription:
+        "A multi-technology repository showcasing development experiments, programming concepts, and web architecture fundamentals documented throughout hands-on engineering practice.",
+      tags: ["HTML5", "CSS3", "JavaScript", "Git"],
+      highlights: [
+        "Modular UI architecture exercises covering CSS Flexbox & Grid",
+        "Vanilla JavaScript DOM manipulation and event lifecycle patterns",
+      ],
+      githubUrl: "https://github.com/haripriyan-N/My_Projects",
+      liveUrl: "",
+      gradient: "from-cyan-500 to-blue-600",
+      features: [
+        "Modular layout exercises demonstrating CSS Flexbox and Grid",
+        "Vanilla JavaScript DOM manipulation and event lifecycle patterns",
+        "Structured directory layout documenting daily development progression",
+      ],
+    },
+    {
+      id: "frontend-practice",
+      title: "Frontend Component Suite",
+      badge: "Frontend",
+      description:
+        "A library of semantic HTML5 and CSS3 interactive interface patterns, layouts, and web components.",
+      fullDescription:
+        "A dedicated frontend repository exploring modern semantic markup, responsive navigation bars, accessible form controls, and CSS animations.",
+      tags: ["HTML5", "CSS3", "Responsive Design"],
+      highlights: [
+        "Semantic HTML5 interface patterns with accessible markup",
+        "Responsive cross-device layouts with custom CSS micro-interactions",
+      ],
+      githubUrl: "https://github.com/haripriyan-N/Frontend",
+      liveUrl: "",
+      gradient: "from-amber-500 to-pink-500",
+      features: [
+        "Accessible UI components crafted with semantic HTML5 elements",
+        "Responsive breakpoints supporting fluid cross-device rendering",
+        "Custom CSS styling and micro-interactions",
+      ],
     },
   ],
 
@@ -135,18 +220,21 @@ export const siteConfig = {
       ],
     },
     {
-      category: "Backend & APIs",
+      category: "Backend Development",
       items: [
-        "Node.js",
-        "Express.js",
-        "RESTful API Design",
-        "Authentication & Security",
-        "JSON & State Synchronization",
+        "PHP",
+        "SQL",
+        "Python (Basic)",
+        "API Integration (Basic)",
       ],
     },
     {
-      category: "Databases & Storage",
-      items: ["MongoDB", "MySQL", "PostgreSQL", "Database Schema Design"],
+      category: "UI/UX & CMS",
+      items: [
+        "Figma",
+        "WordPress",
+        "Responsive Web Design",
+      ],
     },
     {
       category: "Tools & Deployment",
@@ -155,7 +243,7 @@ export const siteConfig = {
         "Vercel / Netlify",
         "Postman API Testing",
         "npm & Package Management",
-        "Responsive UI & DevTools",
+        "Browser DevTools",
       ],
     },
   ],
