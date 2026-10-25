@@ -145,7 +145,7 @@ export default function Contact() {
         />
 
         {/* Section Heading */}
-        <div className="relative z-10 max-w-[640px] mx-auto mb-10">
+        <div className="reveal-on-scroll relative z-10 max-w-[640px] mx-auto mb-10">
           <div
             className="font-mono text-[12px] uppercase tracking-[0.1em] mb-3 inline-flex items-center gap-2"
             style={{ color: 'var(--accent)' }}
@@ -187,7 +187,7 @@ export default function Contact() {
         )}
 
         {/* Contact Form */}
-        <div className="relative z-10 max-w-[580px] mx-auto">
+        <div className="reveal-on-scroll reveal-delay-1 relative z-10 max-w-[580px] mx-auto">
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 text-left">
             {/* Honeypot field (hidden from screen, trapped for bots) */}
             <input
@@ -214,12 +214,18 @@ export default function Contact() {
                       key={opt}
                       type="button"
                       onClick={() => handlePurposeChange(opt)}
-                      className="px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-150 cursor-pointer"
-                      style={{
-                        background: isSelected ? 'var(--text)' : 'var(--surface)',
-                        color: isSelected ? 'var(--bg)' : 'var(--text-dim)',
-                        border: isSelected ? '1px solid var(--text)' : '1px solid var(--border-strong)',
-                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-150 cursor-pointer ${
+                        isSelected ? 'shadow-sm' : 'badge-pill'
+                      }`}
+                      style={
+                        isSelected
+                          ? {
+                              background: 'var(--text)',
+                              color: 'var(--bg)',
+                              border: '1px solid var(--text)',
+                            }
+                          : undefined
+                      }
                     >
                       {opt}
                     </button>

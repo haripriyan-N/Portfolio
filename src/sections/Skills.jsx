@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section id="skills" className="py-16 sm:py-24 scroll-mt-28">
       {/* Section Header */}
-      <div className="mb-12 sm:mb-16">
+      <div className="reveal-on-scroll mb-12 sm:mb-16">
         <div
           className="font-mono text-[12px] uppercase tracking-[0.1em] mb-3 flex items-center gap-3"
           style={{ color: 'var(--accent)' }}
@@ -26,7 +26,7 @@ export default function Skills() {
       </div>
 
       {/* Skills Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {siteConfig.skills.map((group, index) => (
           <div
             key={index}

@@ -14,7 +14,7 @@ export const siteConfig = {
   hasResumeAsset: false, // Set to true once resume.pdf is placed in public/
   portraitImage: "/hari.jpg",
   bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
-  
+
   socials: {
     github: "https://github.com/",
     linkedin: "https://linkedin.com/",
@@ -35,40 +35,57 @@ export const siteConfig = {
     {
       value: "Full Cycle",
       label: "End-to-End Delivery",
-      description: "Hands-on experience from planning and architecture through testing, optimization, and deployment.",
+      description:
+        "Hands-on experience from planning and architecture through testing, optimization, and deployment.",
       gradient: "from-violet-500 to-blue-500",
     },
     {
       value: "100%",
       label: "Responsive & Accessible",
-      description: "Crafting fluid user experiences tailored for mobile, tablet, and desktop viewports with WCAG compliance.",
+      description:
+        "Crafting fluid user experiences tailored for mobile, tablet, and desktop viewports with WCAG compliance.",
       gradient: "from-blue-500 to-cyan-500",
     },
     {
       value: "Full Stack",
       label: "Frontend & Backend",
-      description: "Seamless integration across React, APIs, modern databases, and clean client-side architecture.",
+      description:
+        "Seamless integration across React, APIs, modern databases, and clean client-side architecture.",
       gradient: "from-amber-500 to-pink-500",
     },
     {
       value: "Modern Stack",
       label: "React, Vite & Tailwind",
-      description: "Utilizing modern industry-standard developer tooling for optimal performance and rapid iteration.",
+      description:
+        "Utilizing modern industry-standard developer tooling for optimal performance and rapid iteration.",
       gradient: "from-emerald-500 to-blue-500",
     },
   ],
 
   about: {
     paragraphs: [
-      "I am a passionate Full Stack Developer focused on crafting robust, high-performance web applications and intuitive digital experiences. My technical journey spans both client-side and server-side engineering.",
-      "During my time at Techcess Infotech Solutions, I have contributed across the complete web development lifecycle—building reactive frontends, designing robust backend APIs, modeling relational and NoSQL databases, and ensuring smooth deployment workflows.",
-      "I love solving complex engineering challenges, writing clean, maintainable code, and transforming design concepts into pixel-perfect, accessible reality."
+      "I've always been interested in how technology can turn ideas into real-world experiences. My journey started with HTML, CSS, and JavaScript, and gradually expanded into backend development, UI/UX design, and modern web technologies.",
+      "What I enjoy most about development is the problem-solving and creativity behind it — turning ideas into clean designs, solving challenges through code, and building experiences that are both functional and easy to use.",
+      "Today, I work with technologies like React, Tailwind CSS, PHP, SQL, and WordPress, while exploring tools like Figma and GitHub to bring ideas to life. I'm always learning, experimenting, and finding better ways to build for the web.",
+      "I believe great digital experiences come from the right balance of design, functionality, and continuous learning — and that's what motivates me to keep growing as a developer.",
     ],
-    highlights: [
-      { label: "Modern Frontend", value: "React & Tailwind" },
-      { label: "Backend Core", value: "Node.js & REST APIs" },
-      { label: "Database Management", value: "SQL & NoSQL" },
-      { label: "Industry Workflows", value: "Git & Agile" },
+    cards: [
+      {
+        heading: "Frontend Development",
+        paragraph: "Building responsive and modern user interfaces.",
+      },
+      {
+        heading: "Backend Development",
+        paragraph: "Developing secure and scalable web solutions.",
+      },
+      {
+        heading: "UI/UX Design",
+        paragraph: "Designing intuitive and user-friendly experiences.",
+      },
+      {
+        heading: "Continuous Learning",
+        paragraph: "Always exploring new tools and technologies.",
+      },
     ],
   },
 
@@ -76,7 +93,8 @@ export const siteConfig = {
     {
       id: "modern-ecommerce",
       title: "Interactive Full-Stack Web App",
-      description: "A feature-rich modern web application featuring client-side state management, responsive product grids, dynamic routing, and seamless API integrations.",
+      description:
+        "A feature-rich modern web application featuring client-side state management, responsive product grids, dynamic routing, and seamless API integrations.",
       tags: ["React", "Vite", "Tailwind CSS", "REST API"],
       githubUrl: "https://github.com/",
       liveUrl: "",
@@ -85,7 +103,8 @@ export const siteConfig = {
     {
       id: "developer-portfolio",
       title: "Production Developer Portfolio",
-      description: "A bespoke, accessible personal developer portfolio with dynamic dark/light themes, scroll progress, responsive layout, and EmailJS Gmail delivery.",
+      description:
+        "A bespoke, accessible personal developer portfolio with dynamic dark/light themes, scroll progress, responsive layout, and EmailJS Gmail delivery.",
       tags: ["React", "Tailwind CSS", "EmailJS", "Vite"],
       githubUrl: "https://github.com/",
       liveUrl: "#",
@@ -94,7 +113,8 @@ export const siteConfig = {
     {
       id: "management-dashboard",
       title: "Operations & Analytics Dashboard",
-      description: "Centralized management interface with interactive charts, responsive data tables, filtering capabilities, and optimized API data fetching.",
+      description:
+        "Centralized management interface with interactive charts, responsive data tables, filtering capabilities, and optimized API data fetching.",
       tags: ["React", "JavaScript", "CSS3", "REST APIs"],
       githubUrl: "https://github.com/",
       liveUrl: "",
@@ -105,11 +125,24 @@ export const siteConfig = {
   skills: [
     {
       category: "Frontend Development",
-      items: ["React.js", "JavaScript (ES6+)", "HTML5 & Semantic Markup", "Tailwind CSS", "CSS3 Animations", "Vite & Modern Tooling"],
+      items: [
+        "React.js",
+        "JavaScript (ES6+)",
+        "HTML5 & Semantic Markup",
+        "Tailwind CSS",
+        "CSS3 Animations",
+        "Vite & Modern Tooling",
+      ],
     },
     {
       category: "Backend & APIs",
-      items: ["Node.js", "Express.js", "RESTful API Design", "Authentication & Security", "JSON & State Synchronization"],
+      items: [
+        "Node.js",
+        "Express.js",
+        "RESTful API Design",
+        "Authentication & Security",
+        "JSON & State Synchronization",
+      ],
     },
     {
       category: "Databases & Storage",
@@ -117,35 +150,39 @@ export const siteConfig = {
     },
     {
       category: "Tools & Deployment",
-      items: ["Git & GitHub", "Vercel / Netlify", "Postman API Testing", "npm & Package Management", "Responsive UI & DevTools"],
+      items: [
+        "Git & GitHub",
+        "Vercel / Netlify",
+        "Postman API Testing",
+        "npm & Package Management",
+        "Responsive UI & DevTools",
+      ],
     },
   ],
 
   // Real Experience details extracted directly from user screenshot
   experience: [
     {
+      id: "techcess-fullstack",
+      role: "Full Stack Developer",
+      company: "Techcess Infotech Solutions",
+      period: "January 2026 – Present",
+      isCurrent: true,
+      description:
+        "Working on modern web applications across frontend development, backend APIs, and database integrations. Contributing to application features, responsive interfaces, and development workflows while improving code quality and practical problem-solving skills.",
+      tags: ["React", "JavaScript", "Tailwind CSS", "PHP", "SQL", "Git"],
+      logo: "/Company.jpeg",
+    },
+    {
       id: "techcess-intern",
       role: "Full Stack Developer Intern",
       company: "Techcess Infotech Solutions",
-      period: "Dec 2025 – Present",
-      isCurrent: true,
-      bullets: [
-        "Contributing to the design, development, and maintenance of modern web applications while working across frontend technologies, backend systems, databases, and user experience design.",
-        "Collaborating on real-world projects throughout the complete development lifecycle, from planning and implementation to testing, optimization, deployment, and continuous improvement."
-      ],
-      tags: ["React", "Node.js", "Full Stack", "Database Design", "UI/UX"],
-    },
-    {
-      id: "techcess-training",
-      role: "Full Stack Development Training",
-      company: "Techcess Infotech Solutions",
-      period: "Nov 2025 – Dec 2025",
+      period: "June 2025 – December 2025",
       isCurrent: false,
-      bullets: [
-        "Completed a comprehensive Full Stack Development training program covering frontend development, backend technologies, databases, UI/UX design, and practical project implementation.",
-        "Built multiple projects while gaining hands-on experience with modern web development tools, development workflows, and industry practices."
-      ],
-      tags: ["Frontend", "Backend", "Web Development", "Industry Best Practices"],
+      description:
+        "Gained hands-on experience in full-stack web development by building responsive user interfaces, learning backend development, working with databases, and understanding the software development lifecycle through practical tasks and projects.",
+      tags: ["HTML", "CSS", "JavaScript", "React", "PHP", "SQL"],
+      logo: "/Company.jpeg",
     },
   ],
 
@@ -155,7 +192,8 @@ export const siteConfig = {
       publisher: "Technical Documentation & Case Study",
       year: "2026",
       status: "Published",
-      description: "An exploratory analysis of building performant, accessible single-page web applications with React, Tailwind CSS, and headless communication services.",
+      description:
+        "An exploratory analysis of building performant, accessible single-page web applications with React, Tailwind CSS, and headless communication services.",
       link: "#",
     },
   ],

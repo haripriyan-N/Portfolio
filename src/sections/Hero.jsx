@@ -5,6 +5,7 @@ import { siteConfig } from '../config/site';
 export default function Hero() {
   const [showResumeNotice, setShowResumeNotice] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isPhotoHovered, setIsPhotoHovered] = useState(false);
 
   const handleResumeClick = () => {
     if (siteConfig.hasResumeAsset && siteConfig.resumeUrl) {
@@ -25,22 +26,18 @@ export default function Hero() {
         <div className="flex flex-col items-start">
           {/* Availability Indicator */}
           <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide"
-            style={{
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-            }}
+            className="hero-enter badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
             aria-label="Availability Status: Available for new opportunities"
           >
             <span
-              className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse duration-[3000ms]"
+              className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse duration-[3000ms]"
               aria-hidden="true"
             />
             <span style={{ color: 'var(--text-dim)' }}>Available for new opportunities</span>
           </div>
 
           {/* Hero Headline */}
-          <h1 className="mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
+          <h1 className="hero-enter hero-delay-1 mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
             Building{' '}
             <span className="font-serif-italic text-gradient">modern web applications</span>{' '}
             from frontend to backend.
@@ -48,7 +45,7 @@ export default function Hero() {
 
           {/* Hero Introduction */}
           <p
-            className="mt-6 text-[16px] sm:text-[17px] leading-relaxed max-w-[640px]"
+            className="hero-enter hero-delay-2 mt-6 text-[16px] sm:text-[17px] leading-relaxed max-w-[640px]"
             style={{ color: 'var(--text-dim)' }}
           >
             I'm <strong className="font-semibold text-[var(--text)]">Haripriyan</strong>, a{' '}
@@ -64,7 +61,7 @@ export default function Hero() {
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-8 flex flex-wrap gap-3.5 items-center relative">
+          <div className="hero-enter hero-delay-3 mt-8 flex flex-wrap gap-3.5 items-center relative">
             {/* Primary: Get in Touch */}
             <a
               href="#contact"
@@ -86,7 +83,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={handleResumeClick}
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-sm"
               style={{
                 background: 'var(--surface)',
                 border: '1px solid var(--border-strong)',
@@ -115,18 +112,13 @@ export default function Hero() {
           </div>
 
           {/* Social Links */}
-          <div className="mt-9 flex items-center gap-3">
+          <div className="hero-enter hero-delay-4 mt-9 flex items-center gap-3">
             <a
               href={siteConfig.socials.github}
               target="_blank"
               rel="noreferrer noopener"
               aria-label="GitHub Profile"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-dim)',
-              }}
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
             >
               <Github size={18} />
             </a>
@@ -136,12 +128,7 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="LinkedIn Profile"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-dim)',
-              }}
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
             >
               <Linkedin size={18} />
             </a>
@@ -149,12 +136,7 @@ export default function Hero() {
             <a
               href="#contact"
               aria-label="Send an Email"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-dim)',
-              }}
+              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
             >
               <Mail size={18} />
             </a>
@@ -162,36 +144,32 @@ export default function Hero() {
         </div>
 
         {/* Right Column: Portrait Card with Subtle Color Reveal & Floating Badges */}
-        <div className="group relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
+        <div className="hero-enter hero-delay-2 portrait-card relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
           {/* Badge A — Role (Upper area) */}
-          <div
-            className="absolute z-20 px-3.5 py-2 rounded-xl font-mono text-[11.5px] animate-float-soft -top-3.5 -right-3 flex items-center gap-2 shadow-lg backdrop-blur-md"
-            style={{
-              background: 'var(--tag-bg)',
-              color: 'var(--text)',
-              border: '1px solid var(--border-strong)',
-            }}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span>Full Stack Developer</span>
+          <div className="hero-enter hero-delay-3 absolute z-20 -top-3.5 -right-3 pointer-events-none">
+            <div
+              onMouseEnter={() => setIsPhotoHovered(false)}
+              className="badge-pill animate-float-badge-a px-3.5 py-2 rounded-xl font-mono text-[11.5px] font-medium flex items-center gap-2 pointer-events-auto"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]" />
+              <span>Full Stack Developer</span>
+            </div>
           </div>
 
           {/* Badge B — Location (Left side) */}
-          <div
-            className="absolute z-20 px-3.5 py-2 rounded-xl font-mono text-[11.5px] animate-float-soft delay-1 top-24 -left-6 flex items-center gap-2 shadow-lg backdrop-blur-md"
-            style={{
-              background: 'var(--tag-bg)',
-              color: 'var(--text)',
-              border: '1px solid var(--border-strong)',
-            }}
-          >
-            <MapPin size={13} className="text-violet-400" />
-            <span>Madurai, India</span>
+          <div className="hero-enter hero-delay-4 absolute z-20 top-28 -left-5 sm:-left-7 pointer-events-none">
+            <div
+              onMouseEnter={() => setIsPhotoHovered(false)}
+              className="badge-pill animate-float-badge-b inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-[11.5px] font-medium whitespace-nowrap pointer-events-auto"
+            >
+              <MapPin size={15} className="shrink-0 text-violet-500 dark:text-violet-400" aria-hidden="true" />
+              <span className="leading-none">Madurai, India</span>
+            </div>
           </div>
 
-          {/* Main Visual Display Frame / Portrait Card */}
+          {/* Main Visual Display Frame / Portrait Card (Completely stationary) */}
           <div
-            className="absolute inset-0 rounded-[28px] overflow-hidden transition-transform duration-500 hover:scale-[1.01]"
+            className="absolute inset-0 rounded-[28px] overflow-hidden"
             style={{
               background: 'var(--portrait-gradient)',
               border: '1px solid var(--border-strong)',
@@ -204,12 +182,16 @@ export default function Hero() {
                 src={siteConfig.portraitImage || '/hari.jpg'}
                 alt={siteConfig.name}
                 onError={() => setImageError(true)}
-                className="absolute inset-0 w-full h-full object-cover object-top filter grayscale-[30%] contrast-[95%] opacity-90 transition-all duration-500 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100"
+                onMouseEnter={() => setIsPhotoHovered(true)}
+                onMouseLeave={() => setIsPhotoHovered(false)}
+                className={`portrait-photo absolute inset-0 w-full h-full object-cover object-top select-none pointer-events-auto ${
+                  isPhotoHovered ? 'is-revealed' : ''
+                }`}
               />
             ) : (
               /* Fallback if image fails to load */
               <div
-                className="absolute inset-0 p-6 flex flex-col justify-center items-center text-center backdrop-blur-md"
+                className="absolute inset-0 p-6 flex flex-col justify-center items-center text-center"
                 style={{ background: 'var(--surface-2)' }}
               >
                 <div
@@ -228,25 +210,28 @@ export default function Hero() {
               </div>
             )}
 
-            {/* Gradient Overlay for card contrast */}
+            {/* Subtle Art-Directed Color Shade Overlay (reveals natural photograph on hover) */}
             <div
-              className="absolute inset-0 pointer-events-none"
+              className={`portrait-shade ${isPhotoHovered ? 'is-revealed' : ''}`}
+              aria-hidden="true"
+            />
+
+            {/* Theme-Adaptive Bottom Contrast Gradient (does not obscure the face) */}
+            <div
+              className="absolute inset-0 pointer-events-none z-[3]"
               style={{
-                background: 'linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.65) 100%)',
+                background: 'var(--portrait-bottom-gradient)',
               }}
             />
 
-            {/* Bottom Current Role Badge */}
-            <div className="absolute inset-x-4 bottom-4 z-10">
+            {/* Bottom Current Role Badge (Completely Stationary, Sharp & Blur-Free) */}
+            <div className="absolute inset-x-4 bottom-4 z-10 pointer-events-none">
               <div
-                className="px-4 py-2.5 rounded-2xl backdrop-blur-xl"
-                style={{
-                  background: 'var(--meta-bg)',
-                  border: '1px solid var(--border)',
-                }}
+                onMouseEnter={() => setIsPhotoHovered(false)}
+                className="portrait-role-card px-4 py-2.5 rounded-2xl pointer-events-auto"
               >
                 <div
-                  className="font-mono uppercase tracking-[0.08em] text-[10px]"
+                  className="font-mono uppercase tracking-[0.09em] text-[9.5px] font-medium"
                   style={{ color: 'var(--text-mute)' }}
                 >
                   CURRENTLY
