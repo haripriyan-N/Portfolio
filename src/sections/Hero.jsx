@@ -20,14 +20,14 @@ export default function Hero({ onOpenResume }) {
   return (
     <section
       id="home"
-      className="min-h-[calc(100vh-80px)] flex items-center pt-28 pb-16 scroll-mt-[100rem]"
+      className="min-h-[calc(100vh-80px)] flex items-center pt-32 md:pt-28 pb-16 scroll-mt-[100rem]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-0 md:gap-12 lg:gap-16 items-center w-full">
         {/* Left Column: Headline, Bio & Actions (contents on mobile for exact vertical ordering) */}
         <div className="contents md:flex md:flex-col md:items-start">
-          {/* Availability Indicator */}
+          {/* Availability Indicator (hidden on mobile, visible on tablet/desktop) */}
           <div
-            className="order-1 md:order-none justify-self-start hero-enter badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
+            className="order-1 md:order-none justify-self-start hero-enter badge-pill hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
             aria-label="Availability Status: Available for new opportunities"
           >
             <span
@@ -85,9 +85,9 @@ export default function Hero({ onOpenResume }) {
               ref={resumeButtonRef}
               type="button"
               onClick={handleResumeClick}
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
-                background: 'var(--surface)',
+                background: 'transparent',
                 border: '1px solid var(--border-strong)',
                 color: 'var(--text)',
               }}
@@ -105,7 +105,7 @@ export default function Hero({ onOpenResume }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Github size={18} />
             </a>
@@ -115,7 +115,7 @@ export default function Hero({ onOpenResume }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Linkedin size={18} />
             </a>
@@ -123,7 +123,7 @@ export default function Hero({ onOpenResume }) {
             <a
               href={siteConfig.socials.email}
               aria-label="Send email"
-              className="badge-pill grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Mail size={18} />
             </a>

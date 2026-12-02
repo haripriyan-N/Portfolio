@@ -1,14 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, User, Sparkles, FolderKanban, Wrench, Briefcase } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../config/site';
+
+const MOBILE_DOCK_ICONS = {
+  about: User,
+  impact: Sparkles,
+  projects: FolderKanban,
+  skills: Wrench,
+  experience: Briefcase,
+};
 
 export default function Header({ isHidden = false }) {
   if (isHidden) return null;
 
   const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('home');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const linkRefs = useRef({});
@@ -125,7 +132,6 @@ export default function Header({ isHidden = false }) {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
@@ -229,9 +235,9 @@ export default function Header({ isHidden = false }) {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="relative z-10 grid place-items-center w-8 h-8 rounded-full shrink-0 transition-all hover:scale-105 active:scale-95 cursor-pointer ml-0.5"
+            className="relative z-10 grid place-items-center w-8 h-8 rounded-full shrink-0 transition-all hover:scale-105 active:scale-95 cursor-pointer ml-0.5 bg-transparent"
             style={{
-              background: 'var(--surface)',
+              background: 'transparent',
               border: '1px solid var(--border)',
               color: 'var(--text)',
             }}
@@ -262,93 +268,66 @@ export default function Header({ isHidden = false }) {
           <span>{siteConfig.shortName}</span>
         </a>
 
-        <div className="flex items-center gap-2">
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="grid place-items-center w-9 h-9 rounded-full backdrop-blur-xl transition-all hover:scale-105 active:scale-95"
-            style={{
-              background: 'var(--nav-bg)',
-              border: '1px solid var(--border)',
-              color: 'var(--text)',
-            }}
-          >
-            {theme === 'dark' ? (
-              <Sun size={16} className="text-yellow-400" />
-            ) : (
-              <Moon size={16} className="text-slate-700" />
-            )}
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
-            className="grid place-items-center w-9 h-9 rounded-full backdrop-blur-xl transition-all active:scale-95"
-            style={{
-              background: 'var(--nav-bg)',
-              border: '1px solid var(--border)',
-              color: 'var(--text)',
-            }}
-          >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Overlay / Drawer */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-[998] md:hidden backdrop-blur-2xl p-6 pt-20 flex flex-col justify-between"
+        {/* Theme Toggle (Transparent) */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="grid place-items-center w-9 h-9 rounded-full backdrop-blur-xl transition-all hover:scale-105 active:scale-95 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           style={{
-            background: 'var(--bg)',
-            backgroundColor: theme === 'dark' ? 'rgba(10, 10, 15, 0.95)' : 'rgba(250, 250, 250, 0.95)',
+            background: 'transparent',
+            border: '1px solid var(--border-strong)',
+            color: 'var(--text)',
           }}
         >
-          <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-            {siteConfig.navLinks.map((link) => {
+          {theme === 'dark' ? (
+            <Sun size={16} className="text-yellow-400" />
+          ) : (
+            <Moon size={16} className="text-slate-700" />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Floating Horizontal Navigation Dock (Directly below Header, sticky at top while scrolling) */}
+      <div className="fixed top-[58px] inset-x-3 z-[998] md:hidden flex justify-center pointer-events-none animate-header-enter">
+        <nav
+          aria-label="Mobile Navigation"
+          className="pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
+          style={{
+            background: 'var(--nav-bg)',
+            border: '1px solid var(--border)',
+            boxShadow: isScrolled
+              ? '0 10px 28px rgba(0, 0, 0, 0.16)'
+              : '0 6px 20px rgba(0, 0, 0, 0.08)',
+          }}
+        >
+          {siteConfig.navLinks
+            .filter((link) => link.href !== '#home')
+            .map((link) => {
               const sectionId = link.href.replace('#', '');
+              const Icon = MOBILE_DOCK_ICONS[sectionId] || Sparkles;
               const isActive = activeSection === sectionId;
+
               return (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-4 py-3 rounded-2xl text-[16px] font-medium transition-colors flex items-center justify-between"
+                  aria-label={link.label}
+                  title={link.label}
+                  className="grid place-items-center w-10 h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   style={{
-                    color: isActive ? 'var(--text)' : 'var(--text-dim)',
                     background: isActive ? 'var(--surface-2)' : 'transparent',
-                    border: isActive ? '1px solid var(--border)' : '1px solid transparent',
+                    border: isActive ? '1px solid var(--border-strong)' : '1px solid transparent',
+                    color: isActive ? 'var(--accent)' : 'var(--text-dim)',
                   }}
                 >
-                  <span>{link.label}</span>
-                  {isActive && <span className="status-dot" />}
+                  <Icon size={18} />
                 </a>
               );
             })}
-          </nav>
-
-          <div className="pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className={`w-full block py-3.5 rounded-xl text-center text-[15px] font-semibold transition-all active:scale-95 ${
-                isContactActive ? 'ring-2 ring-violet-500/80 shadow-md' : ''
-              }`}
-              style={{
-                background: 'var(--text)',
-                color: 'var(--bg)',
-              }}
-            >
-              Let's talk
-            </a>
-          </div>
-        </div>
-      )}
+        </nav>
+      </div>
     </header>
   );
 }
