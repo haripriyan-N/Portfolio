@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './hooks/useTheme';
 import ScrollProgress from './components/layout/ScrollProgress';
 import Header from './components/layout/Header';
@@ -179,6 +180,9 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
         triggerEl={selectedProject?.triggerEl}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </ThemeProvider>
   );
 }
