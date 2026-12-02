@@ -6,41 +6,44 @@ export default function Footer() {
 
   return (
     <footer
-      className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 pt-10 pb-28 md:py-10 mt-16 flex flex-wrap justify-between items-center gap-4 text-[13px]"
+      className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 pt-10 pb-28 md:py-10 mt-16 bg-transparent flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 text-[13px] text-center md:text-left"
       style={{
         borderTop: '1px solid var(--border)',
         color: 'var(--text-mute)',
       }}
     >
       <div>
-        © {currentYear} {siteConfig.name} · Crafted with care & accessibility
+        © {currentYear} {siteConfig.name}. All rights reserved.
       </div>
-      <div className="flex items-center gap-3">
+      <nav
+        aria-label="Footer Navigation"
+        className="flex items-center justify-center gap-6 md:gap-7 whitespace-nowrap"
+      >
         <a
           href={siteConfig.socials.github}
           target="_blank"
           rel="noreferrer noopener"
-          className="transition-colors hover:text-[var(--text)]"
+          className="transition-colors duration-200 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
           GitHub
         </a>
-        <span style={{ color: 'var(--border-strong)' }}>·</span>
         <a
           href={siteConfig.socials.linkedin}
           target="_blank"
           rel="noreferrer noopener"
-          className="transition-colors hover:text-[var(--text)]"
+          className="transition-colors duration-200 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
           LinkedIn
         </a>
-        <span style={{ color: 'var(--border-strong)' }}>·</span>
         <a
-          href="#home"
-          className="transition-colors hover:text-[var(--text)]"
+          href={siteConfig.resumeUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="transition-colors duration-200 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
-          Back to Top ↑
+          Resume
         </a>
-      </div>
+      </nav>
     </footer>
   );
 }

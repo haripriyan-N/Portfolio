@@ -20,7 +20,7 @@ export default function Hero({ onOpenResume }) {
   return (
     <section
       id="home"
-      className="min-h-[calc(100vh-80px)] flex items-center pt-32 md:pt-28 pb-16 scroll-mt-[100rem]"
+      className="min-h-0 md:min-h-[calc(100vh-80px)] flex items-start md:items-center pt-6 md:pt-28 pb-12 md:pb-16 scroll-mt-[100rem]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-0 md:gap-12 lg:gap-16 items-center w-full">
         {/* Left Column: Headline, Bio & Actions (contents on mobile for exact vertical ordering) */}

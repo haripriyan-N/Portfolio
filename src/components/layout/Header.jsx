@@ -262,7 +262,29 @@ export default function Header({ isHidden = false }) {
         </nav>
       </div>
 
-      {/* Mobile Bottom Floating Navigation Dock (Screens < 768px only) */}
+      {/* Mobile Top-Right Theme Toggle (Screens < 768px only) */}
+      <div className="fixed top-3 right-3 z-[999] md:hidden">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="grid place-items-center w-9 h-9 rounded-full backdrop-blur-xl transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          style={{
+            background: 'transparent',
+            border: '1px solid var(--border-strong)',
+            color: 'var(--text)',
+          }}
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-[17px] h-[17px] text-yellow-400" />
+          ) : (
+            <Moon className="w-[17px] h-[17px] text-slate-700" />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Bottom Floating Navigation Dock — 7 Section Icons (Screens < 768px only) */}
       <div
         className="fixed inset-x-2 min-[375px]:inset-x-3 z-[999] md:hidden flex justify-center pointer-events-none"
         style={{
@@ -271,7 +293,7 @@ export default function Header({ isHidden = false }) {
       >
         <nav
           aria-label="Mobile Navigation"
-          className="pointer-events-auto flex items-center justify-center gap-0.5 min-[375px]:gap-1 min-[410px]:gap-1.5 px-1.5 py-1.5 min-[375px]:px-2.5 min-[375px]:py-2 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
+          className="pointer-events-auto flex items-center justify-center gap-1 min-[375px]:gap-1.5 min-[410px]:gap-2 px-2 py-1.5 min-[375px]:px-3 min-[375px]:py-2 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border-strong)',
@@ -293,7 +315,7 @@ export default function Header({ isHidden = false }) {
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-label={link.label}
                 title={link.label}
-                className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: isActive ? 'var(--surface-2)' : 'transparent',
                   border: isActive
@@ -302,18 +324,18 @@ export default function Header({ isHidden = false }) {
                   color: isActive ? 'var(--accent)' : 'var(--text-dim)',
                 }}
               >
-                <Icon className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px]" />
+                <Icon className="w-[17px] h-[17px]" />
               </a>
             );
           })}
 
-          {/* Contact (Let's talk) */}
+          {/* 7. Contact (Let's talk) */}
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
             aria-label="Contact"
-            title="Let's talk"
-            className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            title="Contact"
+            className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             style={{
               background: isContactActive ? 'var(--surface-2)' : 'transparent',
               border: isContactActive
@@ -322,31 +344,8 @@ export default function Header({ isHidden = false }) {
               color: isContactActive ? 'var(--accent)' : 'var(--text-dim)',
             }}
           >
-            <Mail className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px]" />
+            <Mail className="w-[17px] h-[17px]" />
           </a>
-
-          {/* Subtle Vertical Divider */}
-          <span
-            aria-hidden="true"
-            className="h-5 w-px shrink-0 mx-0.5"
-            style={{ background: 'var(--border-strong)' }}
-          />
-
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            style={{ color: 'var(--text)' }}
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px] text-yellow-400" />
-            ) : (
-              <Moon className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px] text-slate-700" />
-            )}
-          </button>
         </nav>
       </div>
     </header>
