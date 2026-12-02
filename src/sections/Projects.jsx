@@ -1,7 +1,14 @@
-import React, { useState, useRef, useLayoutEffect } from 'react';
-import { Github, ExternalLink, Folder, ArrowRight, ArrowDown, CheckCircle2 } from 'lucide-react';
-import { siteConfig } from '../config/site';
-import ProjectModal from '../components/common/ProjectModal';
+import React, { useState, useRef, useLayoutEffect } from "react";
+import {
+  Github,
+  ExternalLink,
+  Folder,
+  ArrowRight,
+  ArrowDown,
+  CheckCircle2,
+} from "lucide-react";
+import { siteConfig } from "../config/site";
+import ProjectModal from "../components/common/ProjectModal";
 
 export default function Projects({ onSelectProject }) {
   const [selectedProjectLocal, setSelectedProjectLocal] = useState(null);
@@ -29,8 +36,8 @@ export default function Projects({ onSelectProject }) {
       if (Math.abs(delta) > 1) {
         const htmlEl = document.documentElement;
         const prevBehavior = htmlEl.style.scrollBehavior;
-        htmlEl.style.scrollBehavior = 'auto';
-        window.scrollBy({ top: delta, behavior: 'instant' });
+        htmlEl.style.scrollBehavior = "auto";
+        window.scrollBy({ top: delta, behavior: "instant" });
         htmlEl.style.scrollBehavior = prevBehavior;
       }
     };
@@ -44,7 +51,7 @@ export default function Projects({ onSelectProject }) {
 
   const handleCardClick = (project, e) => {
     // If target is inside an external anchor link, don't open modal
-    if (e.target.closest('a')) return;
+    if (e.target.closest("a")) return;
 
     const triggerEl = cardRefs.current[project.id];
     if (onSelectProject) {
@@ -55,7 +62,7 @@ export default function Projects({ onSelectProject }) {
   };
 
   const handleKeyDown = (project, e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       const triggerEl = cardRefs.current[project.id];
       if (onSelectProject) {
@@ -86,12 +93,13 @@ export default function Projects({ onSelectProject }) {
 
       // Check whether user is viewing an extra project (card 4 or 5) or the bottom toggle button
       const isViewingExtra =
-        (rect4 && rect4.top <= 280) ||
-        (rect3 && rect3.top <= 250);
+        (rect4 && rect4.top <= 280) || (rect3 && rect3.top <= 250);
 
       if (isViewingExtra) {
         // Fallback anchor is Card 2 (Prompt Collection) at its sticky resting top
-        const stickyTop = card2 ? parseFloat(window.getComputedStyle(card2).top) || 132 : 132;
+        const stickyTop = card2
+          ? parseFloat(window.getComputedStyle(card2).top) || 132
+          : 132;
         pendingAnchorRef.current = {
           id: allProjects[2]?.id,
           desiredTop: stickyTop,
@@ -99,11 +107,20 @@ export default function Projects({ onSelectProject }) {
       } else {
         // User is viewing one of the first three projects: preserve its exact current viewport position
         if (rect2 && rect2.top <= 200) {
-          pendingAnchorRef.current = { id: allProjects[2]?.id, desiredTop: rect2.top };
+          pendingAnchorRef.current = {
+            id: allProjects[2]?.id,
+            desiredTop: rect2.top,
+          };
         } else if (rect1 && rect1.top <= 160) {
-          pendingAnchorRef.current = { id: allProjects[1]?.id, desiredTop: rect1.top };
+          pendingAnchorRef.current = {
+            id: allProjects[1]?.id,
+            desiredTop: rect1.top,
+          };
         } else {
-          pendingAnchorRef.current = { id: allProjects[0]?.id, desiredTop: rect0 ? rect0.top : 84 };
+          pendingAnchorRef.current = {
+            id: allProjects[0]?.id,
+            desiredTop: rect0 ? rect0.top : 84,
+          };
         }
       }
 
@@ -114,7 +131,11 @@ export default function Projects({ onSelectProject }) {
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-24 scroll-mt-28" style={{ overflowAnchor: 'none' }}>
+    <section
+      id="projects"
+      className="py-16 sm:py-24 scroll-mt-28"
+      style={{ overflowAnchor: "none" }}
+    >
       {/* 1. Projects Section Header (Strictly left-aligned to match Impact and About sections) */}
       <div className="reveal-on-scroll mb-10 sm:mb-14">
         <div
@@ -141,7 +162,8 @@ export default function Projects({ onSelectProject }) {
           className="mt-4 max-w-[580px] text-[16px] leading-relaxed"
           style={{ color: "var(--text-dim)" }}
         >
-          Explore selected full-stack systems and user interfaces, presented in a stacked showcase.
+          Explore selected full-stack systems and user interfaces, presented in
+          a stacked showcase.
         </p>
       </div>
 
@@ -149,22 +171,23 @@ export default function Projects({ onSelectProject }) {
       <div
         ref={containerRef}
         className="relative flex flex-col max-w-[920px] mx-auto w-full"
-        style={{ overflowAnchor: 'none' }}
+        style={{ overflowAnchor: "none" }}
       >
         {visibleProjects.map((project, index) => {
           const hasGithub = Boolean(
             project.githubUrl &&
-            project.githubUrl.trim() !== '' &&
-            project.githubUrl !== '#'
+            project.githubUrl.trim() !== "" &&
+            project.githubUrl !== "#",
           );
           const hasLive = Boolean(
             project.liveUrl &&
-            project.liveUrl.trim() !== '' &&
-            project.liveUrl !== '#'
+            project.liveUrl.trim() !== "" &&
+            project.liveUrl !== "#",
           );
 
           const isLast = index === totalVisible - 1;
-          const highlights = project.highlights || project.features?.slice(0, 2) || [];
+          const highlights =
+            project.highlights || project.features?.slice(0, 2) || [];
 
           return (
             <div
@@ -179,11 +202,11 @@ export default function Projects({ onSelectProject }) {
               style={{
                 top: `calc(5.25rem + ${index * 24}px)`,
                 zIndex: 10 + index,
-                marginBottom: isLast ? '2rem' : '56px',
+                marginBottom: isLast ? "2rem" : "56px",
                 background: "var(--surface)",
                 borderColor: "var(--border-strong)",
-                boxShadow:
-                  "0 -4px 20px -2px rgba(0, 0, 0, 0.16), 0 16px 36px -8px rgba(0, 0, 0, 0.32)",
+                // boxShadow:
+                //   "0 -4px 20px -2px rgba(0, 0, 0, 0.16), 0 16px 36px -8px rgba(0, 0, 0, 0.32)",
               }}
             >
               <div>
@@ -357,9 +380,7 @@ export default function Projects({ onSelectProject }) {
 
                 {/* Deep Dive Action Link */}
                 <div className="pt-0.5 flex items-center justify-between">
-                  <span
-                    className="inline-flex items-center gap-1.5 font-mono text-[11.5px] sm:text-[12px] font-semibold transition-colors duration-200 text-[var(--accent)] group-hover:underline"
-                  >
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] sm:text-[12px] font-semibold transition-colors duration-200 text-[var(--accent)] group-hover:underline">
                     Read the deep dive
                     <ArrowRight
                       size={13}
@@ -391,7 +412,11 @@ export default function Projects({ onSelectProject }) {
             }}
             aria-expanded={isExpanded}
           >
-            <span>{isExpanded ? "Show Less" : `View All Projects (${allProjects.length})`}</span>
+            <span>
+              {isExpanded
+                ? "Show Less"
+                : `View All Projects (${allProjects.length})`}
+            </span>
             <ArrowDown
               size={15}
               className={`transition-transform duration-300 ${
@@ -409,7 +434,11 @@ export default function Projects({ onSelectProject }) {
           project={selectedProjectLocal}
           isOpen={Boolean(selectedProjectLocal)}
           onClose={() => setSelectedProjectLocal(null)}
-          triggerEl={selectedProjectLocal ? cardRefs.current[selectedProjectLocal.id] : null}
+          triggerEl={
+            selectedProjectLocal
+              ? cardRefs.current[selectedProjectLocal.id]
+              : null
+          }
         />
       )}
     </section>
