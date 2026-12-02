@@ -293,14 +293,14 @@ export default function Header({ isHidden = false }) {
       >
         <nav
           aria-label="Mobile Navigation"
-          className="pointer-events-auto w-[90%] min-[375px]:w-[88%] max-w-[520px] h-[76px] min-[375px]:h-[78px] flex items-center justify-between px-3 min-[375px]:px-3.5 min-[410px]:px-4 py-2 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
+          className="pointer-events-auto w-[84%] min-[375px]:w-[82%] sm:w-[80%] max-w-[460px] h-[62px] min-[375px]:h-[64px] min-[430px]:h-[66px] flex items-center justify-between px-2.5 min-[375px]:px-3 min-[430px]:px-3.5 py-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border-strong)',
             boxShadow:
               theme === 'dark'
-                ? '0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
-                : '0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06)',
+                ? '0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                : '0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05)',
           }}
         >
           {siteConfig.navLinks.map((link) => {
@@ -315,7 +315,7 @@ export default function Header({ isHidden = false }) {
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-label={link.label}
                 title={link.label}
-                className="grid place-items-center w-[34px] h-[34px] min-[375px]:w-10 min-[375px]:h-10 min-[430px]:w-11 min-[430px]:h-11 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: isActive ? 'var(--surface-2)' : 'transparent',
                   border: isActive
@@ -324,7 +324,7 @@ export default function Header({ isHidden = false }) {
                   color: isActive ? 'var(--accent)' : 'var(--text-dim)',
                 }}
               >
-                <Icon className="w-[18px] h-[18px] min-[375px]:w-[19px] min-[375px]:h-[19px]" />
+                <Icon className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
               </a>
             );
           })}
@@ -335,7 +335,7 @@ export default function Header({ isHidden = false }) {
             onClick={(e) => handleNavClick(e, '#contact')}
             aria-label="Contact"
             title="Contact"
-            className="grid place-items-center w-[34px] h-[34px] min-[375px]:w-10 min-[375px]:h-10 min-[430px]:w-11 min-[430px]:h-11 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             style={{
               background: isContactActive ? 'var(--surface-2)' : 'transparent',
               border: isContactActive
@@ -344,7 +344,7 @@ export default function Header({ isHidden = false }) {
               color: isContactActive ? 'var(--accent)' : 'var(--text-dim)',
             }}
           >
-            <Mail className="w-[18px] h-[18px] min-[375px]:w-[19px] min-[375px]:h-[19px]" />
+            <Mail className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
           </a>
         </nav>
       </div>
