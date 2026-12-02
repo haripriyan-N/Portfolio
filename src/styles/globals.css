@@ -231,6 +231,22 @@ body {
   animation: headerEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Mobile Bottom Navigation Slide-Up Entrance Animation */
+@keyframes mobileDockEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mobile-dock-enter {
+  animation: mobileDockEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Shared Badge & Metadata Pill Styling */
 .badge-pill {
   background-color: var(--badge-bg);
@@ -670,7 +686,8 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-header-enter {
+  .animate-header-enter,
+  .animate-mobile-dock-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
