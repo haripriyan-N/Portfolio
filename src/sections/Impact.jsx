@@ -35,12 +35,12 @@ export default function Impact() {
         </p>
       </div>
 
-      {/* Cards Grid */}
-      <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Cards Grid (2x2 on mobile/tablet, 4-column on desktop) */}
+      <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 min-[375px]:gap-3 sm:gap-4">
         {siteConfig.impactMetrics.map((metric, index) => (
           <div
             key={index}
-            className="spotlight-card relative overflow-hidden rounded-[20px] p-6 group transition-all duration-300 hover:-translate-y-1"
+            className="spotlight-card relative overflow-hidden rounded-[20px] p-3.5 min-[375px]:p-4 sm:p-6 h-full min-w-0 flex flex-col justify-start group transition-all duration-300 hover:-translate-y-1"
             style={{
               background: "var(--surface)",
               border: "1px solid var(--border)",
@@ -51,17 +51,17 @@ export default function Impact() {
               className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${metric.gradient} opacity-40 group-hover:opacity-100 transition-opacity duration-300 hover:-translate-y-1 `}
             />
 
-            <div className="text-[clamp(26px,2.5vw,34px)] font-bold tracking-[-0.03em] text-gradient leading-[1.1] mb-2">
+            <div className="text-[22px] min-[375px]:text-[clamp(26px,2.5vw,34px)] font-bold tracking-[-0.03em] text-gradient leading-[1.1] mb-1.5 sm:mb-2 break-words">
               {metric.value}
             </div>
             <div
-              className="text-[14px] font-semibold mb-2"
+              className="text-[13px] min-[375px]:text-[14px] font-semibold mb-1.5 sm:mb-2 break-words"
               style={{ color: "var(--text)" }}
             >
               {metric.label}
             </div>
             <p
-              className="text-[13px] leading-relaxed"
+              className="text-[12.5px] min-[375px]:text-[13px] leading-relaxed break-words"
               style={{ color: "var(--text-dim)" }}
             >
               {metric.description}

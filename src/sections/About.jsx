@@ -96,8 +96,8 @@ export default function About() {
           </p>
         </div>
 
-        {/* Right Feature Cards Grid (2x2 on desktop, stacks gracefully on mobile) */}
-        <div className="reveal-on-scroll reveal-delay-2 about-cards-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Right Feature Cards Grid (2x2 on mobile, tablet, and desktop) */}
+        <div className="reveal-on-scroll reveal-delay-2 about-cards-grid grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-4">
           {cards.map((card, index) => {
             const stripVariants = [
               'about-card-strip--violet',
@@ -111,7 +111,7 @@ export default function About() {
               <div
                 key={index}
                 tabIndex={0}
-                className="about-feature-card spotlight-card group h-full flex flex-col justify-start p-5 sm:p-6 rounded-2xl focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+                className="about-feature-card spotlight-card group h-full min-w-0 flex flex-col justify-start p-3.5 min-[375px]:p-4 sm:p-6 rounded-2xl focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
               >
                 {/* Decorative Top Accent Strip (clipped to rounded top corners) */}
                 <span
@@ -119,12 +119,12 @@ export default function About() {
                   className={`about-card-strip ${stripClass}`}
                 />
 
-                <div className="flex flex-col flex-1">
-                  <h3 className="text-[17px] sm:text-[18px] font-semibold tracking-[-0.015em] text-gradient mb-2">
+                <div className="flex flex-col flex-1 min-w-0">
+                  <h3 className="text-[15.5px] min-[375px]:text-[17px] sm:text-[18px] font-semibold tracking-[-0.015em] text-gradient mb-1.5 sm:mb-2 break-words">
                     {card.heading}
                   </h3>
                   <p
-                    className="text-[13px] sm:text-[13.5px] leading-relaxed"
+                    className="text-[12.5px] min-[375px]:text-[13px] sm:text-[13.5px] leading-relaxed break-words"
                     style={{ color: "var(--text-dim)" }}
                   >
                     {card.paragraph}
