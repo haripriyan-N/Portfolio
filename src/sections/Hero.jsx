@@ -1,7 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, lazy, Suspense } from 'react';
 import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText } from 'lucide-react';
 import { siteConfig } from '../config/site';
-import ResumeModal from '../components/common/ResumeModal';
+
+const ResumeModal = lazy(() => import('../components/common/ResumeModal'));
 
 export default function Hero({ onOpenResume }) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -167,7 +168,11 @@ export default function Hero({ onOpenResume }) {
             {!imageError ? (
               <img
                 src={siteConfig.portraitImage || '/hari.jpg'}
-                alt={siteConfig.name}
+                alt={`${siteConfig.name} N — Full Stack Developer`}
+                width={360}
+                height={360}
+                fetchPriority="high"
+                decoding="async"
                 onError={() => setImageError(true)}
                 onMouseEnter={() => setIsPhotoHovered(true)}
                 onMouseLeave={() => setIsPhotoHovered(false)}
@@ -233,14 +238,16 @@ export default function Hero({ onOpenResume }) {
       </div>
 
       {/* Resume Viewer Modal (Fallback when Hero is used without App-level state) */}
-      {!onOpenResume && (
-        <ResumeModal
-          isOpen={isResumeOpen}
-          onClose={() => setIsResumeOpen(false)}
-          resumeUrl={siteConfig.resumeUrl}
-          hasResumeAsset={siteConfig.hasResumeAsset}
-          triggerRef={resumeButtonRef}
-        />
+      {!onOpenResume && isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+            resumeUrl={siteConfig.resumeUrl}
+            hasResumeAsset={siteConfig.hasResumeAsset}
+            triggerRef={resumeButtonRef}
+          />
+        </Suspense>
       )}
     </section>
   );

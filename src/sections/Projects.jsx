@@ -1,4 +1,4 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
+import React, { useState, useRef, useLayoutEffect, lazy, Suspense } from "react";
 import {
   Github,
   ExternalLink,
@@ -8,7 +8,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { siteConfig } from "../config/site";
-import ProjectModal from "../components/common/ProjectModal";
+
+const ProjectModal = lazy(() => import("../components/common/ProjectModal"));
 
 export default function Projects({ onSelectProject }) {
   const [selectedProjectLocal, setSelectedProjectLocal] = useState(null);
@@ -321,9 +322,12 @@ export default function Projects({ onSelectProject }) {
                         <>
                           <img
                             src={project.image}
-                            alt={`${project.title} preview`}
+                            alt={`${project.title} — web application preview`}
+                            width={640}
+                            height={400}
                             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
+                            decoding="async"
                           />
                           <div
                             className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60"
@@ -429,17 +433,19 @@ export default function Projects({ onSelectProject }) {
       )}
 
       {/* Fallback Project Modal when not handled by App root */}
-      {!onSelectProject && (
-        <ProjectModal
-          project={selectedProjectLocal}
-          isOpen={Boolean(selectedProjectLocal)}
-          onClose={() => setSelectedProjectLocal(null)}
-          triggerEl={
-            selectedProjectLocal
-              ? cardRefs.current[selectedProjectLocal.id]
-              : null
-          }
-        />
+      {!onSelectProject && Boolean(selectedProjectLocal) && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProjectLocal}
+            isOpen={Boolean(selectedProjectLocal)}
+            onClose={() => setSelectedProjectLocal(null)}
+            triggerEl={
+              selectedProjectLocal
+                ? cardRefs.current[selectedProjectLocal.id]
+                : null
+            }
+          />
+        </Suspense>
       )}
     </section>
   );
