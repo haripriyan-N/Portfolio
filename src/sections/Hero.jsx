@@ -22,12 +22,12 @@ export default function Hero({ onOpenResume }) {
       id="home"
       className="min-h-[calc(100vh-80px)] flex items-center pt-28 pb-16 scroll-mt-[100rem]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-12 lg:gap-16 items-center w-full">
-        {/* Left Column: Headline, Bio & Actions */}
-        <div className="flex flex-col items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-0 md:gap-12 lg:gap-16 items-center w-full">
+        {/* Left Column: Headline, Bio & Actions (contents on mobile for exact vertical ordering) */}
+        <div className="contents md:flex md:flex-col md:items-start">
           {/* Availability Indicator */}
           <div
-            className="hero-enter badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
+            className="order-1 md:order-none justify-self-start hero-enter badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
             aria-label="Availability Status: Available for new opportunities"
           >
             <span
@@ -38,7 +38,7 @@ export default function Hero({ onOpenResume }) {
           </div>
 
           {/* Hero Headline */}
-          <h1 className="hero-enter hero-delay-1 mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
+          <h1 className="order-2 md:order-none hero-enter hero-delay-1 mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
             Building{' '}
             <span className="font-serif-italic text-gradient">modern web applications</span>{' '}
             from frontend to backend.
@@ -46,7 +46,7 @@ export default function Hero({ onOpenResume }) {
 
           {/* Hero Introduction */}
           <p
-            className="hero-enter hero-delay-2 mt-6 text-[16px] sm:text-[17px] leading-relaxed max-w-[640px]"
+            className="order-4 md:order-none hero-enter hero-delay-2 mt-6 text-[16px] sm:text-[17px] leading-relaxed max-w-[640px]"
             style={{ color: 'var(--text-dim)' }}
           >
             I'm <strong className="font-semibold text-[var(--text)]">Haripriyan</strong>, a{' '}
@@ -62,7 +62,7 @@ export default function Hero({ onOpenResume }) {
           </p>
 
           {/* Action Buttons */}
-          <div className="hero-enter hero-delay-3 mt-8 flex flex-wrap gap-3.5 items-center relative">
+          <div className="order-5 md:order-none hero-enter hero-delay-3 mt-8 flex flex-wrap gap-3.5 items-center relative">
             {/* Primary: Get in Touch */}
             <a
               href="#contact"
@@ -99,7 +99,7 @@ export default function Hero({ onOpenResume }) {
           </div>
 
           {/* Social Links */}
-          <div className="hero-enter hero-delay-4 mt-9 flex items-center gap-3">
+          <div className="order-6 md:order-none hero-enter hero-delay-4 mt-9 flex items-center gap-3">
             <a
               href={siteConfig.socials.github}
               target="_blank"
@@ -131,7 +131,7 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         {/* Right Column: Portrait Card with Subtle Color Reveal & Floating Badges */}
-        <div className="hero-enter hero-delay-2 portrait-card relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
+        <div className="order-3 md:order-none mt-8 md:mt-0 hero-enter hero-delay-2 portrait-card relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
           {/* Badge A — Role (Upper area) */}
           <div className="hero-enter hero-delay-3 absolute z-20 -top-3.5 -right-3 pointer-events-none">
             <div
