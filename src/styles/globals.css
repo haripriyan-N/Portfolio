@@ -247,6 +247,30 @@ body {
   animation: mobileDockEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Mobile Bottom Nav Active Item Top-Only Purple Sweep Line */
+@keyframes mobileDockTopSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+.mobile-dock-top-line {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.45) 0%, var(--accent) 100%);
+  animation: mobileDockTopSweep 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
 /* Shared Badge & Metadata Pill Styling */
 .badge-pill {
   background-color: var(--badge-bg);
@@ -766,6 +790,10 @@ body {
   .animate-mobile-dock-enter {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .mobile-dock-top-line {
+    animation: none !important;
     transform: none !important;
   }
   .animate-float-badge-a,

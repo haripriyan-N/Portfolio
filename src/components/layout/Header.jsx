@@ -30,8 +30,16 @@ export default function Header({ isHidden = false }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const linkRefs = useRef({});
+  const mobileLinkRefs = useRef({});
   const navRef = useRef(null);
   const [capsuleStyle, setCapsuleStyle] = useState({ left: 0, width: 0, opacity: 0 });
+  const [mobileCapsuleStyle, setMobileCapsuleStyle] = useState({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    opacity: 0,
+  });
 
   const isClickScrollingRef = useRef(false);
   const clickTimeoutRef = useRef(null);
@@ -127,6 +135,16 @@ export default function Header({ isHidden = false }) {
           ...prev,
           opacity: 0,
         }));
+      }
+      const activeMobileEl = mobileLinkRefs.current[activeSection];
+      if (activeMobileEl && activeMobileEl.offsetWidth > 0) {
+        setMobileCapsuleStyle({
+          left: activeMobileEl.offsetLeft,
+          top: activeMobileEl.offsetTop,
+          width: activeMobileEl.offsetWidth,
+          height: activeMobileEl.offsetHeight,
+          opacity: 1,
+        });
       }
     };
 
@@ -293,7 +311,7 @@ export default function Header({ isHidden = false }) {
       >
         <nav
           aria-label="Mobile Navigation"
-          className="pointer-events-auto w-[84%] min-[375px]:w-[82%] sm:w-[80%] max-w-[460px] h-[62px] min-[375px]:h-[64px] min-[430px]:h-[66px] flex items-center justify-between px-2.5 min-[375px]:px-3 min-[430px]:px-3.5 py-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
+          className="relative pointer-events-auto w-[84%] min-[375px]:w-[82%] sm:w-[80%] max-w-[460px] h-[62px] min-[375px]:h-[64px] min-[430px]:h-[66px] flex items-center justify-between px-2.5 min-[375px]:px-3 min-[430px]:px-3.5 py-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border-strong)',
@@ -303,6 +321,24 @@ export default function Header({ isHidden = false }) {
                 : '0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05)',
           }}
         >
+          {/* Sliding Active Indicator Pill with Top-Only Animated Accent Line */}
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 pointer-events-none rounded-full z-0 overflow-hidden"
+            style={{
+              transform: `translate3d(${mobileCapsuleStyle.left}px, ${mobileCapsuleStyle.top}px, 0)`,
+              width: `${mobileCapsuleStyle.width}px`,
+              height: `${mobileCapsuleStyle.height}px`,
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border-strong)',
+              opacity: mobileCapsuleStyle.opacity,
+              transition:
+                'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), width 360ms cubic-bezier(0.22, 1, 0.36, 1), height 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
+            }}
+          >
+            <span key={activeSection} className="mobile-dock-top-line" />
+          </span>
+
           {siteConfig.navLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const Icon = MOBILE_NAV_ICONS[sectionId] || House;
@@ -311,16 +347,15 @@ export default function Header({ isHidden = false }) {
             return (
               <a
                 key={link.label}
+                ref={(el) => {
+                  mobileLinkRefs.current[sectionId] = el;
+                }}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-label={link.label}
                 title={link.label}
-                className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
-                  background: isActive ? 'var(--surface-2)' : 'transparent',
-                  border: isActive
-                    ? '1px solid var(--border-strong)'
-                    : '1px solid transparent',
                   color: isActive ? 'var(--accent)' : 'var(--text-dim)',
                 }}
               >
@@ -331,16 +366,15 @@ export default function Header({ isHidden = false }) {
 
           {/* 7. Contact (Let's talk) */}
           <a
+            ref={(el) => {
+              mobileLinkRefs.current.contact = el;
+            }}
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
             aria-label="Contact"
             title="Contact"
-            className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             style={{
-              background: isContactActive ? 'var(--surface-2)' : 'transparent',
-              border: isContactActive
-                ? '1px solid var(--border-strong)'
-                : '1px solid transparent',
               color: isContactActive ? 'var(--accent)' : 'var(--text-dim)',
             }}
           >

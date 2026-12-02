@@ -37,7 +37,7 @@ export default function RightScrollControls() {
 
   return (
     <div
-      className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-50 flex items-center transition-all duration-300"
+      className="fixed bottom-6 right-6 z-50 hidden md:flex items-center transition-all duration-300"
       aria-label="Right side navigation controls"
     >
       <button
