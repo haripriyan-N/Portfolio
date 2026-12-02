@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 py-10 mt-16 flex flex-wrap justify-between items-center gap-4 text-[13px]"
+      className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 pt-10 pb-28 md:py-10 mt-16 flex flex-wrap justify-between items-center gap-4 text-[13px]"
       style={{
         borderTop: '1px solid var(--border)',
         color: 'var(--text-mute)',
