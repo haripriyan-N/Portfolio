@@ -251,12 +251,13 @@ export default function Header({ isHidden = false }) {
         </nav>
       </div>
 
-      {/* Mobile Top Navbar (Screens < 768px) */}
-      <div className="fixed top-3 inset-x-3 z-[999] md:hidden flex items-center justify-between animate-header-enter">
+      {/* Mobile Single-Row Floating Header & Navigation (Screens < 768px) */}
+      <div className="fixed top-3 inset-x-2 min-[375px]:inset-x-3 z-[999] md:hidden flex items-center justify-between gap-1.5 min-[375px]:gap-2 animate-header-enter">
+        {/* Branding Button (Left) */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="px-3.5 py-2 rounded-full text-[13px] font-semibold backdrop-blur-xl flex items-center gap-2"
+          className="shrink-0 px-2.5 py-1.5 min-[375px]:px-3 min-[375px]:py-2 rounded-full text-[12px] min-[375px]:text-[13px] font-semibold backdrop-blur-xl flex items-center gap-1.5 whitespace-nowrap"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border)',
@@ -264,35 +265,14 @@ export default function Header({ isHidden = false }) {
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
           }}
         >
-          <span className="status-dot" />
+          <span className="status-dot shrink-0" />
           <span>{siteConfig.shortName}</span>
         </a>
 
-        {/* Theme Toggle (Transparent) */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          className="grid place-items-center w-9 h-9 rounded-full backdrop-blur-xl transition-all hover:scale-105 active:scale-95 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-          style={{
-            background: 'transparent',
-            border: '1px solid var(--border-strong)',
-            color: 'var(--text)',
-          }}
-        >
-          {theme === 'dark' ? (
-            <Sun size={16} className="text-yellow-400" />
-          ) : (
-            <Moon size={16} className="text-slate-700" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Floating Horizontal Navigation Dock (Directly below Header, sticky at top while scrolling) */}
-      <div className="fixed top-[58px] inset-x-3 z-[998] md:hidden flex justify-center pointer-events-none animate-header-enter">
+        {/* Compact Floating Navigation Icons Dock (Center) */}
         <nav
           aria-label="Mobile Navigation"
-          className="pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
+          className="min-w-0 flex items-center gap-0.5 min-[375px]:gap-1 px-1 py-1 min-[375px]:px-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border)',
@@ -315,18 +295,37 @@ export default function Header({ isHidden = false }) {
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-label={link.label}
                   title={link.label}
-                  className="grid place-items-center w-10 h-10 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   style={{
                     background: isActive ? 'var(--surface-2)' : 'transparent',
                     border: isActive ? '1px solid var(--border-strong)' : '1px solid transparent',
                     color: isActive ? 'var(--accent)' : 'var(--text-dim)',
                   }}
                 >
-                  <Icon size={18} />
+                  <Icon className="w-[15px] h-[15px] min-[375px]:w-4 min-[375px]:h-4" />
                 </a>
               );
             })}
         </nav>
+
+        {/* Theme Toggle (Extreme Right, Transparent) */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="shrink-0 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full backdrop-blur-xl transition-all hover:scale-105 active:scale-95 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          style={{
+            background: 'transparent',
+            border: '1px solid var(--border-strong)',
+            color: 'var(--text)',
+          }}
+        >
+          {theme === 'dark' ? (
+            <Sun size={16} className="text-yellow-400" />
+          ) : (
+            <Moon size={16} className="text-slate-700" />
+          )}
+        </button>
       </div>
     </header>
   );
