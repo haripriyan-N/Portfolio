@@ -228,48 +228,50 @@ export default function ResumeModal({
         </div>
 
         {/* PDF Viewing Area */}
-        <div className="flex-1 min-h-0 w-full relative overflow-hidden bg-[#181820] dark:bg-[#0c0c12] flex items-center justify-center">
+        <div className="resume-viewer-container flex-1 min-h-0 w-full relative bg-[#181820] dark:bg-[#0c0c12]">
           {hasResumeAsset ? (
             <>
               {isLoading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#181820] z-10 text-white/80">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#181820] z-10 text-white/80 pointer-events-none">
                   <Loader2 size={28} className="animate-spin text-[var(--accent)]" />
                   <span className="text-xs font-mono tracking-wide">Loading document preview...</span>
                 </div>
               )}
 
               {loadError ? (
-                <div className="p-8 max-w-md text-center flex flex-col items-center gap-3 text-zinc-300">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
-                    <AlertCircle size={24} />
-                  </div>
-                  <h3 className="font-semibold text-base text-white">Preview unavailable in inline frame</h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
-                    Your browser or device security settings may not render this PDF inline. You can open or download the PDF directly.
-                  </p>
-                  <div className="flex items-center gap-2 mt-2">
-                    <a
-                      href={resumeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 inline-flex items-center gap-1.5"
-                    >
-                      <ExternalLink size={13} /> Open in new tab
-                    </a>
-                    <a
-                      href={resumeUrl}
-                      download="Haripriyan-Resume.pdf"
-                      className="px-3.5 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-medium hover:bg-zinc-700 inline-flex items-center gap-1.5"
-                    >
-                      <Download size={13} /> Download PDF
-                    </a>
+                <div className="w-full h-full flex items-center justify-center p-8">
+                  <div className="max-w-md text-center flex flex-col items-center gap-3 text-zinc-300">
+                    <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
+                      <AlertCircle size={24} />
+                    </div>
+                    <h3 className="font-semibold text-base text-white">Preview unavailable in inline frame</h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Your browser or device security settings may not render this PDF inline. You can open or download the PDF directly.
+                    </p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <a
+                        href={resumeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 inline-flex items-center gap-1.5"
+                      >
+                        <ExternalLink size={13} /> Open in new tab
+                      </a>
+                      <a
+                        href={resumeUrl}
+                        download="Haripriyan-Resume.pdf"
+                        className="px-3.5 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-medium hover:bg-zinc-700 inline-flex items-center gap-1.5"
+                      >
+                        <Download size={13} /> Download PDF
+                      </a>
+                    </div>
                   </div>
                 </div>
               ) : (
                 <iframe
                   src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=1`}
                   title="Haripriyan · Resume"
-                  className="w-full h-full border-0 bg-white"
+                  className="w-full h-full border-0 block bg-white"
                   onLoad={() => setIsLoading(false)}
                   onError={() => {
                     setIsLoading(false);
@@ -279,20 +281,22 @@ export default function ResumeModal({
               )}
             </>
           ) : (
-            <div className="p-8 max-w-md text-center flex flex-col items-center gap-3 text-zinc-300">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
-                <AlertCircle size={24} />
+            <div className="w-full h-full flex items-center justify-center p-8">
+              <div className="max-w-md text-center flex flex-col items-center gap-3 text-zinc-300">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400">
+                  <AlertCircle size={24} />
+                </div>
+                <h3 className="font-semibold text-base text-white">Resume PDF is not available yet.</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  The resume file needs to be added to the project's public assets (<code className="px-1.5 py-0.5 rounded bg-zinc-800 text-amber-300 font-mono text-[11px]">{resumeUrl}</code>). Please get in touch directly via email for credentials and experience details.
+                </p>
+                <a
+                  href="mailto:classyharii@gmail.com"
+                  className="mt-2 px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 inline-flex items-center gap-1.5"
+                >
+                  <Mail size={13} /> Contact via Email
+                </a>
               </div>
-              <h3 className="font-semibold text-base text-white">Resume PDF is not available yet.</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                The resume file needs to be added to the project's public assets (<code className="px-1.5 py-0.5 rounded bg-zinc-800 text-amber-300 font-mono text-[11px]">{resumeUrl}</code>). Please get in touch directly via email for credentials and experience details.
-              </p>
-              <a
-                href="mailto:classyharii@gmail.com"
-                className="mt-2 px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 inline-flex items-center gap-1.5"
-              >
-                <Mail size={13} /> Contact via Email
-              </a>
             </div>
           )}
         </div>

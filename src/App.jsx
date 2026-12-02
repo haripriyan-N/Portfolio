@@ -36,7 +36,7 @@ export default function App() {
   const handleCloseResume = () => {
     setIsResumeOpen(false);
   };
-  // Global subtle ambient pointer-follow glow across the entire page
+  // Global subtle ambient pointer-follow glow across the entire page & card spotlight
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -44,12 +44,32 @@ export default function App() {
     if (!mediaQuery.matches) return;
 
     let ticking = false;
+    let activeSpotlightCard = null;
+
     const handlePointerMove = (e) => {
       if (!ticking) {
         requestAnimationFrame(() => {
           document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
           document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
           document.documentElement.style.setProperty('--cursor-opacity', '1');
+
+          // Content surface spotlight tracking across all sections
+          const targetCard = e.target ? e.target.closest('.spotlight-card') : null;
+
+          if (targetCard !== activeSpotlightCard) {
+            if (activeSpotlightCard) {
+              activeSpotlightCard.style.setProperty('--spotlight-opacity', '0');
+            }
+            activeSpotlightCard = targetCard;
+          }
+
+          if (targetCard) {
+            const rect = targetCard.getBoundingClientRect();
+            targetCard.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+            targetCard.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
+            targetCard.style.setProperty('--spotlight-opacity', '1');
+          }
+
           ticking = false;
         });
         ticking = true;
@@ -58,6 +78,10 @@ export default function App() {
 
     const handlePointerLeave = () => {
       document.documentElement.style.setProperty('--cursor-opacity', '0');
+      if (activeSpotlightCard) {
+        activeSpotlightCard.style.setProperty('--spotlight-opacity', '0');
+        activeSpotlightCard = null;
+      }
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -66,6 +90,9 @@ export default function App() {
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('mouseleave', handlePointerLeave);
+      if (activeSpotlightCard) {
+        activeSpotlightCard.style.setProperty('--spotlight-opacity', '0');
+      }
     };
   }, []);
 

@@ -30,7 +30,7 @@ export default function Skills() {
         {siteConfig.skills.map((group, index) => (
           <div
             key={index}
-            className="p-6 rounded-2xl transition-all duration-200 hover:-translate-y-1"
+            className="spotlight-card relative overflow-hidden p-6 rounded-2xl transition-all duration-200 hover:-translate-y-1"
             style={{
               background: 'var(--surface)',
               border: '1px solid var(--border)',

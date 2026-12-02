@@ -40,7 +40,7 @@ export default function Impact() {
         {siteConfig.impactMetrics.map((metric, index) => (
           <div
             key={index}
-            className="relative overflow-hidden rounded-[20px] p-6 group transition-all duration-300 hover:-translate-y-1"
+            className="spotlight-card relative overflow-hidden rounded-[20px] p-6 group transition-all duration-300 hover:-translate-y-1"
             style={{
               background: "var(--surface)",
               border: "1px solid var(--border)",

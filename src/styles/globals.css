@@ -168,6 +168,53 @@ body {
   }
 }
 
+/* ==========================================================================
+   Global Content Spotlight — Unified interactive color effect across all cards
+   ========================================================================== */
+.spotlight-card {
+  /* Does not override position: preserves element's own positioning (sticky / relative / absolute) */
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    380px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(124, 58, 237, 0.12) 0%,
+    rgba(99, 102, 241, 0.07) 35%,
+    rgba(59, 130, 246, 0.025) 65%,
+    transparent 80%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    380px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(167, 139, 250, 0.14) 0%,
+    rgba(129, 140, 248, 0.075) 35%,
+    rgba(96, 165, 250, 0.025) 65%,
+    transparent 80%
+  );
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .spotlight-card::before {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before {
+    display: none !important;
+  }
+}
+
 /* Header Entrance Animation */
 @keyframes headerEntrance {
   0% {
@@ -313,6 +360,11 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .project-card:hover,
 .project-card:focus-within {
   border-color: rgba(124, 58, 237, 0.35);
@@ -325,7 +377,47 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Experience Timeline Cards */
+/* Projects Section — Project Name Badge & Main Title Hover */
+.project-name-badge {
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text-dim);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.project-name-badge:hover,
+.project-name-badge:focus-visible {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: rgba(124, 58, 237, 0.08);
+}
+
+.dark .project-name-badge:hover,
+.dark .project-name-badge:focus-visible {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: rgba(167, 139, 250, 0.12);
+}
+
+.project-title {
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.project-title:hover,
+.project-title:focus-visible {
+  color: var(--accent) !important;
+}
+
+/* Experience Timeline Track & Cards — Visible Default & Unified Active/Hover */
+.timeline-track {
+  background-color: rgba(0, 0, 0, 0.16) !important;
+}
+
+.dark .timeline-track {
+  background-color: rgba(255, 255, 255, 0.20) !important;
+}
+
 .experience-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -333,15 +425,38 @@ body {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.experience-card:hover {
-  border-color: rgba(124, 58, 237, 0.35);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+.experience-card:hover,
+.experience-card.is-active-card {
+  border-color: rgba(124, 58, 237, 0.45) !important;
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.08), 0 0 18px -2px rgba(124, 58, 237, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.15) !important;
 }
 
-.dark .experience-card:hover {
-  border-color: rgba(167, 139, 250, 0.35);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+.dark .experience-card:hover,
+.dark .experience-card.is-active-card {
+  border-color: rgba(167, 139, 250, 0.45) !important;
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.4), 0 0 20px -2px rgba(167, 139, 250, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.2) !important;
 }
+
+/* Resume PDF Viewer Scrollbar — exactly matches ProjectModal scrollbar styling */
+.resume-viewer-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.resume-viewer-container::-webkit-scrollbar {
+  width: 8px;
+}
+.resume-viewer-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.resume-viewer-container::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+.resume-viewer-container::-webkit-scrollbar-thumb:hover {
+  background: var(--text-mute);
+}
+
+
 
 /* CURRENTLY Role Overlay — Sharp, readable text with ~70% opaque background */
 .portrait-role-card {

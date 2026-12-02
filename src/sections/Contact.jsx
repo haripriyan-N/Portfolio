@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
-import { sendContactEmail, isEmailJSConfigured } from '../services/emailService';
-import { siteConfig } from '../config/site';
+import { Send, CheckCircle2, AlertCircle, Loader2, Sparkles, Mail } from 'lucide-react';
+import { sendContactEmail } from '../services/emailService';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -17,7 +16,6 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState(null); // { type: 'success' | 'error' | 'warning', message: string }
-  const hasConfig = isEmailJSConfigured();
 
   const purposeOptions = ['Opportunity', 'Collaboration', 'Question', 'Other'];
 
@@ -68,6 +66,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmissionStatus(null);
 
     // Spam honeypot check: If filled, silently drop
@@ -130,7 +129,7 @@ export default function Contact() {
     <section id="contact" className="py-16 sm:py-24 scroll-mt-28">
       {/* Outer Card with Radial Glow Background */}
       <div
-        className="relative overflow-hidden rounded-[28px] p-6 sm:p-12 md:p-16 text-center"
+        className="spotlight-card relative overflow-hidden rounded-[28px] p-6 sm:p-12 md:p-16 text-center"
         style={{
           background: 'linear-gradient(180deg, rgba(167, 139, 250, 0.07) 0%, rgba(96, 165, 250, 0.03) 100%)',
           border: '1px solid var(--border-strong)',
@@ -165,27 +164,6 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* EmailJS Setup Status Banner if not yet configured */}
-        {!hasConfig && (
-          <div
-            className="relative z-10 max-w-[580px] mx-auto mb-8 p-4 rounded-2xl flex items-start gap-3 text-left text-[13px]"
-            style={{
-              background: 'rgba(251, 191, 36, 0.08)',
-              border: '1px solid rgba(251, 191, 36, 0.25)',
-              color: 'var(--text)',
-            }}
-          >
-            <AlertCircle size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <div className="font-semibold text-amber-400 mb-0.5">EmailJS Configuration Notice</div>
-              <div style={{ color: 'var(--text-dim)' }}>
-                EmailJS is in setup mode. Configure your Service ID, Template ID, and Public Key in{' '}
-                <code className="px-1.5 py-0.5 rounded bg-amber-400/10 font-mono text-[11px]">.env</code> to deliver messages directly to your Gmail inbox. (See README for setup instructions).
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Contact Form */}
         <div className="reveal-on-scroll reveal-delay-1 relative z-10 max-w-[580px] mx-auto">
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 text-left">
@@ -203,18 +181,23 @@ export default function Contact() {
 
             {/* Purpose Selector */}
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.1em] mb-2" style={{ color: 'var(--text-mute)' }}>
+              <label
+                id="contact-purpose-label"
+                className="block font-mono text-[11px] uppercase tracking-[0.1em] mb-2"
+                style={{ color: 'var(--text-mute)' }}
+              >
                 What's this about?
               </label>
-              <div className="flex flex-wrap gap-2">
+              <div role="group" aria-labelledby="contact-purpose-label" className="flex flex-wrap gap-2">
                 {purposeOptions.map((opt) => {
                   const isSelected = formData.purpose === opt;
                   return (
                     <button
                       key={opt}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handlePurposeChange(opt)}
-                      className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-150 cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
                         isSelected ? 'shadow-sm' : 'badge-pill'
                       }`}
                       style={
@@ -247,15 +230,21 @@ export default function Contact() {
                 onChange={handleChange}
                 maxLength={100}
                 required
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'name-error' : undefined}
                 placeholder="Jane Doe"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--input-bg)',
                   border: errors.name ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
                   color: 'var(--text)',
                 }}
               />
-              {errors.name && <span className="text-rose-400 text-[12px] mt-1 block">{errors.name}</span>}
+              {errors.name && (
+                <span id="name-error" className="text-rose-400 text-[12px] mt-1 block">
+                  {errors.name}
+                </span>
+              )}
             </div>
 
             {/* Email Field */}
@@ -271,15 +260,21 @@ export default function Contact() {
                 onChange={handleChange}
                 maxLength={320}
                 required
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'email-error' : undefined}
                 placeholder="jane@example.com"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--input-bg)',
                   border: errors.email ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
                   color: 'var(--text)',
                 }}
               />
-              {errors.email && <span className="text-rose-400 text-[12px] mt-1 block">{errors.email}</span>}
+              {errors.email && (
+                <span id="email-error" className="text-rose-400 text-[12px] mt-1 block">
+                  {errors.email}
+                </span>
+              )}
             </div>
 
             {/* Subject Field */}
@@ -295,15 +290,21 @@ export default function Contact() {
                 onChange={handleChange}
                 maxLength={150}
                 required
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'subject-error' : undefined}
                 placeholder="Project collaboration / Frontend role"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--input-bg)',
                   border: errors.subject ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
                   color: 'var(--text)',
                 }}
               />
-              {errors.subject && <span className="text-rose-400 text-[12px] mt-1 block">{errors.subject}</span>}
+              {errors.subject && (
+                <span id="subject-error" className="text-rose-400 text-[12px] mt-1 block">
+                  {errors.subject}
+                </span>
+              )}
             </div>
 
             {/* Message Field with Character Counter */}
@@ -312,7 +313,20 @@ export default function Contact() {
                 <label htmlFor="message" className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: 'var(--text-mute)' }}>
                   Message <span className="text-rose-400">*</span>
                 </label>
-                <span className="font-mono text-[11px]" style={{ color: 'var(--text-mute)' }}>
+                <span
+                  className={`font-mono text-[11px] ${
+                    formData.message.length >= 5000 || errors.message
+                      ? 'text-rose-400'
+                      : formData.message.length >= 4500
+                      ? 'text-amber-400'
+                      : ''
+                  }`}
+                  style={
+                    formData.message.length < 4500 && !errors.message
+                      ? { color: 'var(--text-mute)' }
+                      : undefined
+                  }
+                >
                   {formData.message.length} / 5,000
                 </span>
               </div>
@@ -324,20 +338,28 @@ export default function Contact() {
                 rows={5}
                 maxLength={5000}
                 required
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
                 placeholder="A few sentences about your requirements, project timeline, or opportunity."
-                className="w-full p-4 rounded-xl text-[14px] resize-none transition-colors focus:outline-none"
+                className="w-full p-4 rounded-xl text-[14px] resize-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--input-bg)',
                   border: errors.message ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
                   color: 'var(--text)',
                 }}
               />
-              {errors.message && <span className="text-rose-400 text-[12px] mt-1 block">{errors.message}</span>}
+              {errors.message && (
+                <span id="message-error" className="text-rose-400 text-[12px] mt-1 block">
+                  {errors.message}
+                </span>
+              )}
             </div>
 
             {/* Submission Status Alerts */}
             {submissionStatus && (
               <div
+                role="alert"
+                aria-live="polite"
                 className="p-4 rounded-xl flex items-start gap-3 text-[13.5px] transition-all"
                 style={{
                   background:
@@ -357,6 +379,8 @@ export default function Contact() {
               >
                 {submissionStatus.type === 'success' ? (
                   <CheckCircle2 size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                ) : submissionStatus.type === 'warning' ? (
+                  <AlertCircle size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
                 ) : (
                   <AlertCircle size={18} className="text-rose-400 flex-shrink-0 mt-0.5" />
                 )}
@@ -364,16 +388,21 @@ export default function Contact() {
               </div>
             )}
 
-            {/* Submit Action */}
+            {/* Submit Action & Direct Email Fallback */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
-              <span className="font-mono text-[11px]" style={{ color: 'var(--text-mute)' }}>
-                Delivered safely via EmailJS to Gmail
-              </span>
+              <a
+                href="mailto:classyharii@gmail.com"
+                className="inline-flex items-center gap-2 font-mono text-[12px] transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md px-1 py-0.5 self-start sm:self-auto"
+                style={{ color: 'var(--text-dim)' }}
+              >
+                <Mail size={14} style={{ color: 'var(--accent)' }} />
+                <span>classyharii@gmail.com</span>
+              </a>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 px-6 h-[46px] rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 h-[46px] rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
                 style={{
                   background: 'var(--text)',
                   color: 'var(--bg)',

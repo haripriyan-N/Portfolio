@@ -111,7 +111,7 @@ export default function About() {
               <div
                 key={index}
                 tabIndex={0}
-                className="about-feature-card group h-full flex flex-col justify-start p-5 sm:p-6 rounded-2xl focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+                className="about-feature-card spotlight-card group h-full flex flex-col justify-start p-5 sm:p-6 rounded-2xl focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
               >
                 {/* Decorative Top Accent Strip (clipped to rounded top corners) */}
                 <span

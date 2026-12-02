@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 import { Github, ExternalLink, Folder, ArrowRight, ArrowDown, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import ProjectModal from '../components/common/ProjectModal';
@@ -6,11 +6,41 @@ import ProjectModal from '../components/common/ProjectModal';
 export default function Projects({ onSelectProject }) {
   const [selectedProjectLocal, setSelectedProjectLocal] = useState(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  const containerRef = useRef(null);
   const cardRefs = useRef({});
+  const pendingAnchorRef = useRef(null);
 
   const allProjects = siteConfig.projects || [];
   const visibleProjects = isExpanded ? allProjects : allProjects.slice(0, 3);
   const totalVisible = visibleProjects.length;
+
+  useLayoutEffect(() => {
+    if (!pendingAnchorRef.current) return;
+
+    const { id, desiredTop } = pendingAnchorRef.current;
+    pendingAnchorRef.current = null;
+
+    const anchorEl = cardRefs.current[id];
+    if (!anchorEl) return;
+
+    const restore = () => {
+      const currentRect = anchorEl.getBoundingClientRect();
+      const delta = currentRect.top - desiredTop;
+      if (Math.abs(delta) > 1) {
+        const htmlEl = document.documentElement;
+        const prevBehavior = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = 'auto';
+        window.scrollBy({ top: delta, behavior: 'instant' });
+        htmlEl.style.scrollBehavior = prevBehavior;
+      }
+    };
+
+    // 1. Immediate synchronous adjustment before browser paints
+    restore();
+
+    // 2. Double-check on next animation frame to eliminate any subpixel/settling drift
+    requestAnimationFrame(restore);
+  }, [isExpanded]);
 
   const handleCardClick = (project, e) => {
     // If target is inside an external anchor link, don't open modal
@@ -36,28 +66,47 @@ export default function Projects({ onSelectProject }) {
     }
   };
 
-  const handleToggleExpand = () => {
+  const handleToggleExpand = (e) => {
     if (isExpanded) {
-      // Find the 3rd card (Prompt Collection)
-      const thirdCardEl = cardRefs.current[allProjects[2]?.id];
-      if (thirdCardEl) {
-        const thirdRect = thirdCardEl.getBoundingClientRect();
-        // Check if the user has scrolled down into project 4, 5, or the bottom toggle button
-        // (i.e. card 3 has scrolled above the top of the viewport)
-        if (thirdRect.bottom < 120) {
-          const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-          const targetY = currentScrollY + thirdRect.top - 100;
-          setIsExpanded(false);
-          requestAnimationFrame(() => {
-            window.scrollTo({
-              top: Math.max(0, targetY),
-              behavior: 'smooth',
-            });
-          });
-          return;
+      if (e?.currentTarget?.blur) {
+        e.currentTarget.blur();
+      }
+
+      const card4 = cardRefs.current[allProjects[4]?.id];
+      const card3 = cardRefs.current[allProjects[3]?.id];
+      const card2 = cardRefs.current[allProjects[2]?.id];
+      const card1 = cardRefs.current[allProjects[1]?.id];
+      const card0 = cardRefs.current[allProjects[0]?.id];
+
+      const rect4 = card4?.getBoundingClientRect();
+      const rect3 = card3?.getBoundingClientRect();
+      const rect2 = card2?.getBoundingClientRect();
+      const rect1 = card1?.getBoundingClientRect();
+      const rect0 = card0?.getBoundingClientRect();
+
+      // Check whether user is viewing an extra project (card 4 or 5) or the bottom toggle button
+      const isViewingExtra =
+        (rect4 && rect4.top <= 280) ||
+        (rect3 && rect3.top <= 250);
+
+      if (isViewingExtra) {
+        // Fallback anchor is Card 2 (Prompt Collection) at its sticky resting top
+        const stickyTop = card2 ? parseFloat(window.getComputedStyle(card2).top) || 132 : 132;
+        pendingAnchorRef.current = {
+          id: allProjects[2]?.id,
+          desiredTop: stickyTop,
+        };
+      } else {
+        // User is viewing one of the first three projects: preserve its exact current viewport position
+        if (rect2 && rect2.top <= 200) {
+          pendingAnchorRef.current = { id: allProjects[2]?.id, desiredTop: rect2.top };
+        } else if (rect1 && rect1.top <= 160) {
+          pendingAnchorRef.current = { id: allProjects[1]?.id, desiredTop: rect1.top };
+        } else {
+          pendingAnchorRef.current = { id: allProjects[0]?.id, desiredTop: rect0 ? rect0.top : 84 };
         }
       }
-      // If user is currently viewing project 1, 2, or 3, collapse without moving scroll position
+
       setIsExpanded(false);
     } else {
       setIsExpanded(true);
@@ -65,7 +114,7 @@ export default function Projects({ onSelectProject }) {
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-24 scroll-mt-28">
+    <section id="projects" className="py-16 sm:py-24 scroll-mt-28" style={{ overflowAnchor: 'none' }}>
       {/* 1. Projects Section Header (Strictly left-aligned to match Impact and About sections) */}
       <div className="reveal-on-scroll mb-10 sm:mb-14">
         <div
@@ -97,7 +146,11 @@ export default function Projects({ onSelectProject }) {
       </div>
 
       {/* 2. Vertically Stacked Sticky Project Cards Sequence */}
-      <div className="relative flex flex-col max-w-[920px] mx-auto w-full">
+      <div
+        ref={containerRef}
+        className="relative flex flex-col max-w-[920px] mx-auto w-full"
+        style={{ overflowAnchor: 'none' }}
+      >
         {visibleProjects.map((project, index) => {
           const hasGithub = Boolean(
             project.githubUrl &&
@@ -122,7 +175,7 @@ export default function Projects({ onSelectProject }) {
               aria-label={`View details for ${project.title}`}
               onClick={(e) => handleCardClick(project, e)}
               onKeyDown={(e) => handleKeyDown(project, e)}
-              className="sticky project-card group flex flex-col justify-between p-6 sm:p-7 md:p-8 rounded-2xl border cursor-pointer select-none transition-all duration-300 motion-reduce:transition-none"
+              className="sticky project-card spotlight-card group flex flex-col justify-between p-6 sm:p-7 md:p-8 rounded-2xl border cursor-pointer select-none transition-all duration-300 motion-reduce:transition-none min-h-[460px] sm:min-h-[440px] md:min-h-[430px]"
               style={{
                 top: `calc(5.25rem + ${index * 24}px)`,
                 zIndex: 10 + index,
@@ -151,7 +204,7 @@ export default function Projects({ onSelectProject }) {
 
                     {/* Project-Name Badge */}
                     <span
-                      className="badge-pill font-mono text-[11px] sm:text-[11.5px] px-2.5 py-1 rounded-md font-semibold text-[var(--text-dim)] truncate"
+                      className="project-name-badge badge-pill font-mono text-[11px] sm:text-[11.5px] px-2.5 py-1 rounded-md font-semibold truncate cursor-pointer"
                       title={project.badge || project.title}
                     >
                       {project.badge || project.title}
@@ -201,73 +254,21 @@ export default function Projects({ onSelectProject }) {
                   </div>
                 </div>
 
-                {/* Main Content Area (Balanced 2-column on desktop when image exists) */}
-                {project.image ? (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-center mb-4">
-                    {/* Text Column */}
-                    <div className="md:col-span-7 flex flex-col justify-center min-w-0">
-                      <h3 className="text-[19px] sm:text-[21px] md:text-[22px] font-bold tracking-tight text-[var(--text)] transition-colors duration-200 group-hover:text-[var(--accent)] leading-snug mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="text-[13px] sm:text-[13.5px] md:text-[14px] leading-relaxed text-[var(--text-dim)] mb-3">
-                        {project.description}
-                      </p>
-
-                      {/* Exactly Two Key Highlights */}
-                      {highlights.length > 0 && (
-                        <ul
-                          className="space-y-1.5"
-                          aria-label={`Key highlights for ${project.title}`}
-                        >
-                          {highlights.slice(0, 2).map((highlight, hIdx) => (
-                            <li
-                              key={hIdx}
-                              className="flex items-start gap-2 text-[12px] sm:text-[12.5px] leading-snug text-[var(--text-dim)]"
-                            >
-                              <CheckCircle2
-                                size={13}
-                                className="shrink-0 mt-0.5 text-[var(--accent)]"
-                                aria-hidden="true"
-                              />
-                              <span>{highlight}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    {/* Image Preview Column */}
-                    <div className="md:col-span-5 flex items-center justify-center">
-                      <div
-                        className="w-full relative overflow-hidden rounded-xl border shadow-sm aspect-[16/10] bg-[var(--surface-2)] group-hover:shadow-md transition-all duration-300 max-h-[190px]"
-                        style={{ borderColor: "var(--border)" }}
-                      >
-                        <img
-                          src={project.image}
-                          alt={`${project.title} preview`}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div
-                          className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mb-4">
-                    <h3 className="text-[19px] sm:text-[21px] md:text-[22px] font-bold tracking-tight text-[var(--text)] transition-colors duration-200 group-hover:text-[var(--accent)] leading-snug mb-2">
+                {/* Main Content Area: Shared 2-Column Responsive Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-center mb-4">
+                  {/* Text Column (Always md:col-span-7) */}
+                  <div className="md:col-span-7 flex flex-col justify-center min-w-0">
+                    <h3 className="project-title text-[19px] sm:text-[21px] md:text-[22px] font-bold tracking-tight leading-snug mb-2 cursor-pointer transition-colors duration-200">
                       {project.title}
                     </h3>
-                    <p className="text-[13px] sm:text-[13.5px] md:text-[14px] leading-relaxed text-[var(--text-dim)] max-w-[760px] mb-3">
+                    <p className="text-[13px] sm:text-[13.5px] md:text-[14px] leading-relaxed text-[var(--text-dim)] mb-3">
                       {project.description}
                     </p>
 
                     {/* Exactly Two Key Highlights */}
                     {highlights.length > 0 && (
                       <ul
-                        className="space-y-1.5 max-w-[760px]"
+                        className="space-y-1.5"
                         aria-label={`Key highlights for ${project.title}`}
                       >
                         {highlights.slice(0, 2).map((highlight, hIdx) => (
@@ -286,7 +287,51 @@ export default function Projects({ onSelectProject }) {
                       </ul>
                     )}
                   </div>
-                )}
+
+                  {/* Preview Image / Visual Area (Always md:col-span-5) */}
+                  <div className="md:col-span-5 flex items-center justify-center">
+                    <div
+                      className="w-full relative overflow-hidden rounded-xl border shadow-sm aspect-[16/10] bg-[var(--surface-2)] group-hover:shadow-md transition-all duration-300 max-h-[190px]"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      {project.image ? (
+                        <>
+                          <img
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
+                          <div
+                            className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60"
+                            aria-hidden="true"
+                          />
+                        </>
+                      ) : (
+                        <div
+                          className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-5 text-center select-none"
+                          aria-hidden="true"
+                        >
+                          <div
+                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl grid place-items-center mb-2 sm:mb-2.5 text-white shadow-sm opacity-90 transition-transform duration-300 group-hover:scale-105"
+                            style={{
+                              background:
+                                "linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)",
+                            }}
+                          >
+                            <Folder size={17} />
+                          </div>
+                          <span className="font-mono text-[11px] sm:text-[11.5px] font-semibold text-[var(--text)] tracking-tight truncate max-w-[90%]">
+                            {project.badge || project.title}
+                          </span>
+                          <span className="font-mono text-[10px] sm:text-[10.5px] text-[var(--text-mute)] mt-0.5 opacity-80">
+                            Architecture & Details
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Bottom Area: Technology Pills & Divider */}

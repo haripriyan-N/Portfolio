@@ -215,7 +215,7 @@ export default function Hero({ onOpenResume }) {
             <div className="absolute inset-x-4 bottom-4 z-10 pointer-events-none">
               <div
                 onMouseEnter={() => setIsPhotoHovered(false)}
-                className="portrait-role-card px-4 py-2.5 rounded-2xl pointer-events-auto"
+                className="portrait-role-card spotlight-card px-4 py-2.5 rounded-2xl pointer-events-auto"
               >
                 <div
                   className="font-mono uppercase tracking-[0.09em] text-[9.5px] font-medium"
