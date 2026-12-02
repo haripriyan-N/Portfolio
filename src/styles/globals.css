@@ -277,7 +277,7 @@ body {
   }
 }
 
-/* About Feature Cards — professional boxed cards with distinct top accent strip */
+/* About Feature Cards — transparent on mobile, boxed on tablet/desktop */
 .about-feature-card {
   position: relative;
   overflow: hidden;
@@ -289,6 +289,13 @@ body {
   border: 1px solid var(--info-box-border);
   box-shadow: var(--info-box-shadow);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 767px) {
+  .about-feature-card {
+    background-color: transparent;
+    box-shadow: none;
+  }
 }
 
 /* Stable card container on hover: do not shift, resize, or add full-card hover effects */

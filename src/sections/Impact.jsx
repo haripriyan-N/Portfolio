@@ -35,14 +35,13 @@ export default function Impact() {
         </p>
       </div>
 
-      {/* Cards Grid (2x2 on mobile/tablet, 4-column on desktop) */}
-      <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-2.5 min-[375px]:gap-3 sm:gap-4">
+      {/* Cards Grid (1-column vertical on mobile, 2x2 on tablet, 4-column on desktop) */}
+      <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {siteConfig.impactMetrics.map((metric, index) => (
           <div
             key={index}
-            className="spotlight-card relative overflow-hidden rounded-[20px] p-3.5 min-[375px]:p-4 sm:p-6 h-full min-w-0 flex flex-col justify-start group transition-all duration-300 hover:-translate-y-1"
+            className="spotlight-card relative overflow-hidden rounded-[20px] p-5 sm:p-6 h-full min-w-0 flex flex-col justify-start group transition-all duration-300 hover:-translate-y-1 bg-transparent sm:bg-[var(--surface)] shadow-none"
             style={{
-              background: "var(--surface)",
               border: "1px solid var(--border)",
             }}
           >

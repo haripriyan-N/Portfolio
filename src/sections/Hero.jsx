@@ -25,9 +25,9 @@ export default function Hero({ onOpenResume }) {
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-0 md:gap-12 lg:gap-16 items-center w-full">
         {/* Left Column: Headline, Bio & Actions (contents on mobile for exact vertical ordering) */}
         <div className="contents md:flex md:flex-col md:items-start">
-          {/* Availability Indicator (hidden on mobile, visible on tablet/desktop) */}
+          {/* Availability Indicator (transparent on mobile, badge-pill on tablet/desktop) */}
           <div
-            className="order-1 md:order-none justify-self-start hero-enter badge-pill hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium"
+            className="order-1 md:order-none justify-self-start hero-enter badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11.5px] tracking-wide font-medium !bg-transparent md:!bg-[var(--badge-bg)] !shadow-none md:!shadow-[var(--badge-shadow)]"
             aria-label="Availability Status: Available for new opportunities"
           >
             <span

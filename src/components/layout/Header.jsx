@@ -1,7 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sun, Moon, House, Github, Linkedin, X, Mail, FileText } from 'lucide-react';
+import {
+  Sun,
+  Moon,
+  House,
+  UserRound,
+  ChartNoAxesColumnIncreasing,
+  FolderKanban,
+  Wrench,
+  BriefcaseBusiness,
+  Mail,
+} from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../config/site';
+
+const MOBILE_NAV_ICONS = {
+  home: House,
+  about: UserRound,
+  impact: ChartNoAxesColumnIncreasing,
+  projects: FolderKanban,
+  skills: Wrench,
+  experience: BriefcaseBusiness,
+};
 
 export default function Header({ isHidden = false }) {
   if (isHidden) return null;
@@ -146,7 +165,6 @@ export default function Header({ isHidden = false }) {
   };
 
   const isContactActive = activeSection === 'contact';
-  const xUrl = siteConfig.socials?.x || siteConfig.socials?.twitter || '';
 
   return (
     <header className="z-[999] relative">
@@ -246,14 +264,14 @@ export default function Header({ isHidden = false }) {
 
       {/* Mobile Bottom Floating Navigation Dock (Screens < 768px only) */}
       <div
-        className="fixed inset-x-3 z-[999] md:hidden flex justify-center pointer-events-none"
+        className="fixed inset-x-2 min-[375px]:inset-x-3 z-[999] md:hidden flex justify-center pointer-events-none"
         style={{
           bottom: 'calc(0.875rem + env(safe-area-inset-bottom, 0px))',
         }}
       >
         <nav
           aria-label="Mobile Navigation"
-          className="pointer-events-auto flex items-center justify-center gap-1 min-[375px]:gap-1.5 min-[410px]:gap-2 px-2 py-1.5 min-[375px]:px-3 min-[375px]:py-2 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
+          className="pointer-events-auto flex items-center justify-center gap-0.5 min-[375px]:gap-1 min-[410px]:gap-1.5 px-1.5 py-1.5 min-[375px]:px-2.5 min-[375px]:py-2 rounded-full backdrop-blur-xl max-w-full overflow-x-auto no-scrollbar transition-all duration-300"
           style={{
             background: 'var(--nav-bg)',
             border: '1px solid var(--border-strong)',
@@ -263,97 +281,49 @@ export default function Header({ isHidden = false }) {
                 : '0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06)',
           }}
         >
-          {/* 1. Home */}
+          {siteConfig.navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const Icon = MOBILE_NAV_ICONS[sectionId] || House;
+            const isActive = activeSection === sectionId;
+
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-label={link.label}
+                title={link.label}
+                className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{
+                  background: isActive ? 'var(--surface-2)' : 'transparent',
+                  border: isActive
+                    ? '1px solid var(--border-strong)'
+                    : '1px solid transparent',
+                  color: isActive ? 'var(--accent)' : 'var(--text-dim)',
+                }}
+              >
+                <Icon className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px]" />
+              </a>
+            );
+          })}
+
+          {/* Contact (Let's talk) */}
           <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            aria-label="Home"
-            title="Home"
-            className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            href="#contact"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            aria-label="Contact"
+            title="Let's talk"
+            className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             style={{
-              background: activeSection === 'home' ? 'var(--surface-2)' : 'transparent',
-              border:
-                activeSection === 'home'
-                  ? '1px solid var(--border-strong)'
-                  : '1px solid transparent',
-              color: activeSection === 'home' ? 'var(--accent)' : 'var(--text-dim)',
+              background: isContactActive ? 'var(--surface-2)' : 'transparent',
+              border: isContactActive
+                ? '1px solid var(--border-strong)'
+                : '1px solid transparent',
+              color: isContactActive ? 'var(--accent)' : 'var(--text-dim)',
             }}
           >
-            <House className="w-[17px] h-[17px]" />
+            <Mail className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px]" />
           </a>
-
-          {/* 2. GitHub */}
-          {siteConfig.socials?.github && (
-            <a
-              href={siteConfig.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-              className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              <Github className="w-[17px] h-[17px]" />
-            </a>
-          )}
-
-          {/* 3. LinkedIn */}
-          {siteConfig.socials?.linkedin && (
-            <a
-              href={siteConfig.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              <Linkedin className="w-[17px] h-[17px]" />
-            </a>
-          )}
-
-          {/* 4. X (if configured) */}
-          {xUrl && (
-            <a
-              href={xUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-              title="X"
-              className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              <X className="w-[17px] h-[17px]" />
-            </a>
-          )}
-
-          {/* 5. Email */}
-          {siteConfig.socials?.email && (
-            <a
-              href={siteConfig.socials.email}
-              aria-label="Email"
-              title="Email"
-              className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              <Mail className="w-[17px] h-[17px]" />
-            </a>
-          )}
-
-          {/* 6. Resume */}
-          {siteConfig.resumeUrl && (
-            <a
-              href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Resume"
-              title="Resume"
-              className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              <FileText className="w-[17px] h-[17px]" />
-            </a>
-          )}
 
           {/* Subtle Vertical Divider */}
           <span
@@ -362,19 +332,19 @@ export default function Header({ isHidden = false }) {
             style={{ background: 'var(--border-strong)' }}
           />
 
-          {/* 7. Theme Toggle */}
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="grid place-items-center w-7 h-7 min-[375px]:w-8 min-[375px]:h-8 min-[410px]:w-9 min-[410px]:h-9 rounded-full shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             style={{ color: 'var(--text)' }}
           >
             {theme === 'dark' ? (
-              <Sun className="w-[17px] h-[17px] text-yellow-400" />
+              <Sun className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px] text-yellow-400" />
             ) : (
-              <Moon className="w-[17px] h-[17px] text-slate-700" />
+              <Moon className="w-[16px] h-[16px] min-[410px]:w-[17px] min-[410px]:h-[17px] text-slate-700" />
             )}
           </button>
         </nav>
