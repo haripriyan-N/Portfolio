@@ -446,23 +446,113 @@ body {
   background-color: rgba(255, 255, 255, 0.20) !important;
 }
 
+@property --exp-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes expBorderSpin {
+  0% {
+    --exp-border-angle: 0deg;
+  }
+  100% {
+    --exp-border-angle: 360deg;
+  }
+}
+
 .experience-card {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid #000000;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.dark .experience-card {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.experience-company,
+.experience-role {
+  color: #000000;
+  transition: color 0.25s ease;
+}
+
+.dark .experience-company,
+.dark .experience-role {
+  color: var(--text);
+}
+
+.experience-date-badge {
+  border-color: #000000 !important;
+  color: #000000 !important;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dark .experience-date-badge {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: var(--text) !important;
+}
+
+.experience-card:hover .experience-company,
+.experience-card:hover .experience-role,
+.experience-card.is-active-card .experience-company,
+.experience-card.is-active-card .experience-role {
+  color: var(--accent) !important;
+}
+
+.experience-card:hover .experience-date-badge,
+.experience-card.is-active-card .experience-date-badge {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: var(--surface-2) !important;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.14) !important;
+}
+
 .experience-card:hover,
 .experience-card.is-active-card {
-  border-color: rgba(124, 58, 237, 0.45) !important;
+  border-color: rgba(124, 58, 237, 0.55) !important;
   box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.08), 0 0 18px -2px rgba(124, 58, 237, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.15) !important;
 }
 
 .dark .experience-card:hover,
 .dark .experience-card.is-active-card {
-  border-color: rgba(167, 139, 250, 0.45) !important;
+  border-color: rgba(167, 139, 250, 0.55) !important;
   box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.4), 0 0 20px -2px rgba(167, 139, 250, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.2) !important;
+}
+
+/* Circulating Glowing Purple Border Beam on Selected Card Click */
+.experience-card.is-selected-card {
+  border-color: rgba(124, 58, 237, 0.25) !important;
+}
+
+.dark .experience-card.is-selected-card {
+  border-color: rgba(167, 139, 250, 0.25) !important;
+}
+
+.experience-card.is-selected-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(1rem - 1px);
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--exp-border-angle),
+    transparent 0deg,
+    transparent 245deg,
+    rgba(124, 58, 237, 0.35) 280deg,
+    var(--accent) 325deg,
+    #c4b5fd 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+  animation: expBorderSpin 2.6s linear infinite;
 }
 
 /* Resume PDF Viewer Scrollbar — exactly matches ProjectModal scrollbar styling */
@@ -722,5 +812,9 @@ body {
   }
   .experience-card {
     transition: none !important;
+  }
+  .experience-card.is-selected-card::after {
+    animation: none !important;
+    background: var(--accent);
   }
 }

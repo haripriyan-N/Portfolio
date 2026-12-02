@@ -107,15 +107,30 @@ function TimelineMarker({ isActive, label, markerRef, isMobile = false }) {
  * - Compact, comfortable padding and balanced spacing without oversized empty vertical height.
  * - Horizontal divider with all technology pills on one single row.
  */
-function ExperienceCard({ exp, isActive = false, onHoverChange = null }) {
+function ExperienceCard({
+  exp,
+  isActive = false,
+  isSelected = false,
+  onHoverChange = null,
+  onSelect = null,
+}) {
   return (
     <div
+      role="button"
       tabIndex={0}
+      aria-pressed={isSelected || isActive}
+      onClick={() => onSelect && onSelect()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect && onSelect();
+        }
+      }}
       onMouseEnter={() => onHoverChange && onHoverChange(true)}
       onMouseLeave={() => onHoverChange && onHoverChange(false)}
-      className={`experience-card spotlight-card group relative rounded-2xl p-5 sm:p-6 border overflow-hidden transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] w-full ${
+      className={`experience-card spotlight-card group relative rounded-2xl p-5 sm:p-6 border overflow-hidden transition-all duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] w-full ${
         isActive ? "is-active-card" : ""
-      }`}
+      } ${isSelected ? "is-selected-card" : ""}`}
       style={{
         background: "var(--surface)",
       }}
@@ -126,37 +141,14 @@ function ExperienceCard({ exp, isActive = false, onHoverChange = null }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-2.5 sm:mb-2">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <CompanyLogo src={exp.logo} alt={`${exp.company} logo`} />
-            <div
-              className="text-[12.5px] sm:text-[13px] font-mono uppercase tracking-wider font-semibold leading-snug break-words"
-              style={{ color: "var(--accent)" }}
-            >
+            <div className="experience-company text-[12.5px] sm:text-[13px] font-mono uppercase tracking-wider font-semibold leading-snug break-words">
               {exp.company}
             </div>
           </div>
 
           {/* Date Badge aligned below company details on mobile, right-aligned on sm+ */}
-          <div
-            className={`badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-[11.5px] font-mono shrink-0 self-start sm:self-auto font-medium whitespace-nowrap transition-all duration-300 ${
-              isActive ? "border-[var(--accent)] shadow-sm" : ""
-            }`}
-            style={
-              isActive
-                ? {
-                    borderColor: "var(--accent)",
-                    backgroundColor: "var(--surface-2)",
-                    boxShadow: "0 0 10px rgba(124, 58, 237, 0.12)",
-                  }
-                : {
-                    borderColor: "var(--border-strong)",
-                  }
-            }
-          >
-            <span
-              className={isActive ? "font-semibold" : ""}
-              style={{ color: isActive ? "var(--accent)" : "var(--text-dim)" }}
-            >
-              {exp.period}
-            </span>
+          <div className="experience-date-badge badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-[11.5px] font-mono shrink-0 self-start sm:self-auto font-medium whitespace-nowrap">
+            <span className={isActive ? "font-semibold" : ""}>{exp.period}</span>
             {exp.isCurrent && (
               <span
                 className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse shrink-0"
@@ -168,11 +160,7 @@ function ExperienceCard({ exp, isActive = false, onHoverChange = null }) {
         </div>
 
         {/* Role Title placed directly below company name */}
-        <h3
-          className={`text-[18px] sm:text-[19px] lg:text-[20px] font-semibold tracking-[-0.015em] transition-colors duration-200 group-hover:text-[var(--accent)] leading-snug mb-3 sm:whitespace-nowrap ${
-            isActive ? "text-[var(--accent)]" : "text-[var(--text)]"
-          }`}
-        >
+        <h3 className="experience-role text-[18px] sm:text-[19px] lg:text-[20px] font-semibold tracking-[-0.015em] leading-snug mb-3 sm:whitespace-nowrap">
           {exp.role}
         </h3>
 
@@ -217,7 +205,9 @@ export default function Experience() {
 
   const [lineProgress, setLineProgress] = useState(0);
   const [activeExperienceIndex, setActiveExperienceIndex] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const prevScrollActiveRef = useRef(null);
 
   // Progressive scroll-linked timeline reveal and active experience tracking
   useEffect(() => {
@@ -288,6 +278,13 @@ export default function Experience() {
         }
       }
 
+      if (nextActiveIndex !== prevScrollActiveRef.current) {
+        if (nextActiveIndex !== null) {
+          setSelectedIndex(null);
+        }
+        prevScrollActiveRef.current = nextActiveIndex;
+      }
+
       setActiveExperienceIndex(nextActiveIndex);
       ticking = false;
     };
@@ -315,11 +312,17 @@ export default function Experience() {
   const entry0 = experiences[0];
   const entry1 = experiences[1];
 
-  const isEntry0Active = activeExperienceIndex === 0;
-  const isEntry1Active = activeExperienceIndex === 1;
+  const effectiveActiveIndex =
+    selectedIndex !== null ? selectedIndex : activeExperienceIndex;
+
+  const isEntry0Active = effectiveActiveIndex === 0;
+  const isEntry1Active = effectiveActiveIndex === 1;
 
   const isEntry0Highlighted = isEntry0Active || hoveredIndex === 0;
   const isEntry1Highlighted = isEntry1Active || hoveredIndex === 1;
+
+  const isEntry0Selected = selectedIndex === 0;
+  const isEntry1Selected = selectedIndex === 1;
 
   return (
     <section
@@ -396,16 +399,12 @@ export default function Experience() {
             <div className="hidden lg:grid lg:grid-cols-2 lg:gap-16 items-center">
               {/* Left Column: Experience Card */}
               <div className="pr-4 w-full">
-                <div
-                  className={`w-full reveal-on-scroll ${
-                    isEntry0Highlighted
-                      ? "is-revealed !opacity-100 !transform-none !transition-none"
-                      : "reveal-delay-1"
-                  }`}
-                >
+                <div className="w-full reveal-on-scroll reveal-delay-1">
                   <ExperienceCard
                     exp={entry0}
                     isActive={isEntry0Highlighted}
+                    isSelected={isEntry0Selected}
+                    onSelect={() => setSelectedIndex(0)}
                     onHoverChange={(hovering) =>
                       setHoveredIndex(hovering ? 0 : null)
                     }
@@ -480,16 +479,12 @@ export default function Experience() {
                 />
               </div>
 
-              <div
-                className={`w-full reveal-on-scroll ${
-                  isEntry0Highlighted
-                    ? "is-revealed !opacity-100 !transform-none !transition-none"
-                    : "reveal-delay-1"
-                }`}
-              >
+              <div className="w-full reveal-on-scroll reveal-delay-1">
                 <ExperienceCard
                   exp={entry0}
                   isActive={isEntry0Highlighted}
+                  isSelected={isEntry0Selected}
+                  onSelect={() => setSelectedIndex(0)}
                   onHoverChange={(hovering) =>
                     setHoveredIndex(hovering ? 0 : null)
                   }
@@ -552,16 +547,12 @@ export default function Experience() {
 
               {/* Right Column: Experience Card */}
               <div className="pl-4 w-full">
-                <div
-                  className={`w-full reveal-on-scroll ${
-                    isEntry1Highlighted
-                      ? "is-revealed !opacity-100 !transform-none !transition-none"
-                      : "reveal-delay-2"
-                  }`}
-                >
+                <div className="w-full reveal-on-scroll reveal-delay-2">
                   <ExperienceCard
                     exp={entry1}
                     isActive={isEntry1Highlighted}
+                    isSelected={isEntry1Selected}
+                    onSelect={() => setSelectedIndex(1)}
                     onHoverChange={(hovering) =>
                       setHoveredIndex(hovering ? 1 : null)
                     }
@@ -592,16 +583,12 @@ export default function Experience() {
                 />
               </div>
 
-              <div
-                className={`w-full reveal-on-scroll ${
-                  isEntry1Highlighted
-                    ? "is-revealed !opacity-100 !transform-none !transition-none"
-                    : "reveal-delay-2"
-                }`}
-              >
+              <div className="w-full reveal-on-scroll reveal-delay-2">
                 <ExperienceCard
                   exp={entry1}
                   isActive={isEntry1Highlighted}
+                  isSelected={isEntry1Selected}
+                  onSelect={() => setSelectedIndex(1)}
                   onHoverChange={(hovering) =>
                     setHoveredIndex(hovering ? 1 : null)
                   }
