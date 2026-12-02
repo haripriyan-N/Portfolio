@@ -463,35 +463,21 @@ body {
 
 .experience-card {
   background-color: var(--surface);
-  border: 1px solid #000000;
+  border: 1px solid var(--border);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.dark .experience-card {
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
 .experience-company,
 .experience-role {
-  color: #000000;
+  color: var(--text);
   transition: color 0.25s ease;
 }
 
-.dark .experience-company,
-.dark .experience-role {
-  color: var(--text);
-}
-
 .experience-date-badge {
-  border-color: #000000 !important;
-  color: #000000 !important;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.dark .experience-date-badge {
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-color: var(--border) !important;
   color: var(--text) !important;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .experience-card:hover .experience-company,
