@@ -122,21 +122,21 @@ function ExperienceCard({ exp, isActive = false, onHoverChange = null }) {
     >
       {/* Card Content (Relative z-10 so spotlight is strictly behind content) */}
       <div className="relative z-10">
-        {/* Top Header Row: Company Logo & Full Company Name on left, Date Badge aligned to right */}
-        <div className="flex items-center justify-between gap-3 mb-2">
+        {/* Top Header Row: Logo + Full Company Name on left; Date Badge moves below on narrow mobile and stays right-aligned on sm+ */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-2.5 sm:mb-2">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <CompanyLogo src={exp.logo} alt={`${exp.company} logo`} />
             <div
-              className="text-[12.5px] sm:text-[13px] font-mono uppercase tracking-wider font-semibold truncate"
+              className="text-[12.5px] sm:text-[13px] font-mono uppercase tracking-wider font-semibold leading-snug break-words"
               style={{ color: "var(--accent)" }}
             >
               {exp.company}
             </div>
           </div>
 
-          {/* Date Badge aligned to right without overlapping company name or role */}
+          {/* Date Badge aligned below company details on mobile, right-aligned on sm+ */}
           <div
-            className={`badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-[11.5px] font-mono shrink-0 font-medium whitespace-nowrap transition-all duration-300 ${
+            className={`badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-[11.5px] font-mono shrink-0 self-start sm:self-auto font-medium whitespace-nowrap transition-all duration-300 ${
               isActive ? "border-[var(--accent)] shadow-sm" : ""
             }`}
             style={
@@ -167,9 +167,9 @@ function ExperienceCard({ exp, isActive = false, onHoverChange = null }) {
           </div>
         </div>
 
-        {/* Role Title placed directly below company name: strictly ONE SINGLE LINE */}
+        {/* Role Title placed directly below company name */}
         <h3
-          className={`text-[18px] sm:text-[19px] lg:text-[20px] font-semibold tracking-[-0.015em] transition-colors duration-200 group-hover:text-[var(--accent)] leading-snug mb-3 whitespace-nowrap truncate ${
+          className={`text-[18px] sm:text-[19px] lg:text-[20px] font-semibold tracking-[-0.015em] transition-colors duration-200 group-hover:text-[var(--accent)] leading-snug mb-3 sm:whitespace-nowrap ${
             isActive ? "text-[var(--accent)]" : "text-[var(--text)]"
           }`}
         >
@@ -460,8 +460,8 @@ export default function Experience() {
 
             {/* Mobile/Tablet Single-Column Layout (Left aligned line, cards on right) */}
             <div className="lg:hidden relative pl-10 sm:pl-16">
-              {/* Mobile Timeline Node Marker */}
-              <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-7 z-10 flex items-center">
+              {/* Mobile Timeline Node Marker — centered on the exact left-4 sm:left-6 vertical line axis */}
+              <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-7 z-10 flex items-center justify-center">
                 <TimelineMarker
                   markerRef={marker0MobileRef}
                   isActive={isEntry0Highlighted}
@@ -469,9 +469,9 @@ export default function Experience() {
                   label={`Milestone: ${entry0.role} at ${entry0.company}`}
                 />
 
-                {/* Horizontal Connector Arm into Card */}
+                {/* Horizontal Connector Arm from Marker Right Edge to Card Left Edge */}
                 <div
-                  className="w-4 sm:w-6 h-px border-t border-dashed pointer-events-none transition-colors duration-300"
+                  className="absolute left-full top-1/2 -translate-y-1/2 w-4 sm:w-8 h-px border-t border-dashed pointer-events-none transition-colors duration-300"
                   style={{
                     borderColor: isEntry0Highlighted
                       ? "var(--accent)"
@@ -572,8 +572,8 @@ export default function Experience() {
 
             {/* Mobile/Tablet Single-Column Layout (Left aligned line, cards on right) */}
             <div className="lg:hidden relative pl-10 sm:pl-16">
-              {/* Mobile Timeline Node Marker */}
-              <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-7 z-10 flex items-center">
+              {/* Mobile Timeline Node Marker — centered on the exact left-4 sm:left-6 vertical line axis */}
+              <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-7 z-10 flex items-center justify-center">
                 <TimelineMarker
                   markerRef={marker1MobileRef}
                   isActive={isEntry1Highlighted}
@@ -581,9 +581,9 @@ export default function Experience() {
                   label={`Milestone: ${entry1.role} at ${entry1.company}`}
                 />
 
-                {/* Horizontal Connector Arm into Card */}
+                {/* Horizontal Connector Arm from Marker Right Edge to Card Left Edge */}
                 <div
-                  className="w-4 sm:w-6 h-px border-t border-dashed pointer-events-none transition-colors duration-300"
+                  className="absolute left-full top-1/2 -translate-y-1/2 w-4 sm:w-8 h-px border-t border-dashed pointer-events-none transition-colors duration-300"
                   style={{
                     borderColor: isEntry1Highlighted
                       ? "var(--accent)"
