@@ -226,6 +226,7 @@ export default function Contact() {
                 id="name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 maxLength={100}
@@ -233,12 +234,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 placeholder="Jane Doe"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                style={{
-                  background: 'var(--input-bg)',
-                  border: errors.name ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
-                  color: 'var(--text)',
-                }}
+                className={`contact-input w-full h-12 px-4 rounded-xl text-[14px] ${errors.name ? 'has-error' : ''}`}
               />
               {errors.name && (
                 <span id="name-error" className="text-rose-400 text-[12px] mt-1 block">
@@ -256,6 +252,7 @@ export default function Contact() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 maxLength={320}
@@ -263,12 +260,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 placeholder="jane@example.com"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                style={{
-                  background: 'var(--input-bg)',
-                  border: errors.email ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
-                  color: 'var(--text)',
-                }}
+                className={`contact-input w-full h-12 px-4 rounded-xl text-[14px] ${errors.email ? 'has-error' : ''}`}
               />
               {errors.email && (
                 <span id="email-error" className="text-rose-400 text-[12px] mt-1 block">
@@ -293,12 +285,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'subject-error' : undefined}
                 placeholder="Project collaboration / Frontend role"
-                className="w-full h-12 px-4 rounded-xl text-[14px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                style={{
-                  background: 'var(--input-bg)',
-                  border: errors.subject ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
-                  color: 'var(--text)',
-                }}
+                className={`contact-input w-full h-12 px-4 rounded-xl text-[14px] ${errors.subject ? 'has-error' : ''}`}
               />
               {errors.subject && (
                 <span id="subject-error" className="text-rose-400 text-[12px] mt-1 block">
@@ -341,12 +328,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 placeholder="A few sentences about your requirements, project timeline, or opportunity."
-                className="w-full p-4 rounded-xl text-[14px] resize-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                style={{
-                  background: 'var(--input-bg)',
-                  border: errors.message ? '1px solid #f43f5e' : '1px solid var(--border-strong)',
-                  color: 'var(--text)',
-                }}
+                className={`contact-input w-full p-4 rounded-xl text-[14px] resize-none ${errors.message ? 'has-error' : ''}`}
               />
               {errors.message && (
                 <span id="message-error" className="text-rose-400 text-[12px] mt-1 block">

@@ -572,6 +572,64 @@ body {
   border-color: rgba(167, 139, 250, 0.25) !important;
 }
 
+/* Contact Form Inputs — Active Focus Border (matches Experience active card) & Autofill Override */
+.contact-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  caret-color: var(--text);
+  color-scheme: light;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dark .contact-input {
+  color-scheme: dark;
+}
+
+.contact-input::placeholder {
+  color: var(--text-mute);
+}
+
+.contact-input.has-error {
+  border-color: #f43f5e;
+}
+
+.contact-input:focus,
+.contact-input:focus-visible {
+  outline: none !important;
+  border-color: rgba(124, 58, 237, 0.55) !important;
+  box-shadow: 0 0 18px -2px rgba(124, 58, 237, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.15);
+}
+
+.dark .contact-input:focus,
+.dark .contact-input:focus-visible {
+  border-color: rgba(167, 139, 250, 0.55) !important;
+  box-shadow: 0 0 20px -2px rgba(167, 139, 250, 0.18), inset 0 1px 0 rgba(167, 139, 250, 0.2);
+}
+
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--text) !important;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+.contact-input:-webkit-autofill:focus,
+.contact-input:-webkit-autofill:focus-visible {
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--text) !important;
+  border-color: rgba(124, 58, 237, 0.55) !important;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset, 0 0 18px -2px rgba(124, 58, 237, 0.18) !important;
+}
+
+.dark .contact-input:-webkit-autofill:focus,
+.dark .contact-input:-webkit-autofill:focus-visible {
+  border-color: rgba(167, 139, 250, 0.55) !important;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset, 0 0 20px -2px rgba(167, 139, 250, 0.18) !important;
+}
+
 .experience-card.is-selected-card::after {
   content: '';
   position: absolute;
