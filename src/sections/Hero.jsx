@@ -1,13 +1,20 @@
-import React, { useState, useRef, lazy, Suspense } from 'react';
-import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText } from 'lucide-react';
-import { siteConfig } from '../config/site';
-import hariPortrait360 from '../assets/hari-360.webp';
-import hariPortrait540 from '../assets/hari-540.webp';
-import hariPortrait from '../assets/hari.webp';
+import React, { useState, useRef, lazy, Suspense } from "react";
+import {
+  ArrowRight,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  FileText,
+} from "lucide-react";
+import { siteConfig } from "../config/site";
+import hariPortrait360 from "../assets/hari-360.webp";
+import hariPortrait540 from "../assets/hari-540.webp";
+import hariPortrait from "../assets/hari.webp";
 
-const HERO_PORTRAIT_SIZES = '(max-width: 407px) calc(100vw - 48px), 358px';
+const HERO_PORTRAIT_SIZES = "(max-width: 407px) calc(100vw - 48px), 358px";
 
-const ResumeModal = lazy(() => import('../components/common/ResumeModal'));
+const ResumeModal = lazy(() => import("../components/common/ResumeModal"));
 
 export default function Hero({ onOpenResume }) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -40,31 +47,41 @@ export default function Hero({ onOpenResume }) {
               className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse duration-[3000ms]"
               aria-hidden="true"
             />
-            <span style={{ color: 'var(--text-dim)' }}>Available for new opportunities</span>
+            <span style={{ color: "var(--text-dim)" }}>
+              Available for new opportunities
+            </span>
           </div>
 
           {/* Hero Headline */}
           <h1 className="order-2 md:order-none mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
-            Building{' '}
-            <span className="font-serif-italic text-gradient">modern web applications</span>{' '}
+            Building{" "}
+            <span className="font-serif-italic text-gradient">
+              modern web applications
+            </span>{" "}
             from frontend to backend.
           </h1>
 
           {/* Hero Introduction */}
           <p
             className="order-4 md:order-none hero-enter hero-delay-2 mt-6 text-[16px] sm:text-[17px] leading-relaxed max-w-[640px]"
-            style={{ color: 'var(--text-dim)' }}
+            style={{ color: "var(--text-dim)" }}
           >
-            I'm <strong className="font-semibold text-[var(--text)]">Haripriyan</strong>, a{' '}
+            I'm{" "}
+            <strong className="font-semibold text-[var(--text)]">
+              Haripriyan
+            </strong>
+            , a{" "}
             <strong className="font-semibold text-[var(--text)]">
               Full Stack Developer Intern at Techcess Infotech Solutions
             </strong>
-            , building modern web applications from{' '}
+            , building modern web applications from{" "}
             <strong className="font-semibold text-[var(--text)]">
-              responsive React interfaces to backend APIs and database integrations
+              responsive React interfaces to backend APIs and database
+              integrations
             </strong>
-            . I focus on clean code, practical problem-solving, and creating seamless digital
-            experiences while continuously expanding my skills across the full stack.
+            . I focus on clean code, practical problem-solving, and creating
+            seamless digital experiences while continuously expanding my skills
+            across the full stack.
           </p>
 
           {/* Action Buttons */}
@@ -74,9 +91,9 @@ export default function Hero({ onOpenResume }) {
               href="#contact"
               className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
-                background: 'var(--text)',
-                color: 'var(--bg)',
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.12)',
+                background: "var(--text)",
+                color: "var(--bg)",
+                boxShadow: "0 4px 20px rgba(0, 0, 0, 0.12)",
               }}
             >
               Get in touch
@@ -93,13 +110,16 @@ export default function Hero({ onOpenResume }) {
               onClick={handleResumeClick}
               className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
-                background: 'transparent',
-                border: '1px solid var(--border-strong)',
-                color: 'var(--text)',
+                background: "transparent",
+                border: "1px solid var(--border-strong)",
+                color: "var(--text)",
               }}
               aria-label="View Resume"
             >
-              <FileText size={16} className="opacity-75 transition-transform group-hover:scale-105" />
+              <FileText
+                size={16}
+                className="opacity-75 transition-transform group-hover:scale-105"
+              />
               <span>View Resume</span>
             </button>
           </div>
@@ -155,7 +175,11 @@ export default function Hero({ onOpenResume }) {
               onMouseEnter={() => setIsPhotoHovered(false)}
               className="badge-pill animate-float-badge-b inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-[11.5px] font-medium whitespace-nowrap pointer-events-auto"
             >
-              <MapPin size={15} className="shrink-0 text-violet-500 dark:text-violet-400" aria-hidden="true" />
+              <MapPin
+                size={15}
+                className="shrink-0 text-violet-500 dark:text-violet-400"
+                aria-hidden="true"
+              />
               <span className="leading-none">Madurai, India</span>
             </div>
           </div>
@@ -164,9 +188,9 @@ export default function Hero({ onOpenResume }) {
           <div
             className="absolute inset-0 rounded-[28px] overflow-hidden"
             style={{
-              background: 'var(--portrait-gradient)',
-              border: '1px solid var(--border-strong)',
-              boxShadow: 'var(--portrait-shadow)',
+              background: "var(--portrait-gradient)",
+              border: "1px solid var(--border-strong)",
+              boxShadow: "var(--portrait-shadow)",
             }}
           >
             {/* Real Portrait Image with graceful fallback */}
@@ -187,25 +211,30 @@ export default function Hero({ onOpenResume }) {
                 onMouseEnter={() => setIsPhotoHovered(true)}
                 onMouseLeave={() => setIsPhotoHovered(false)}
                 className={`portrait-photo absolute inset-0 w-full h-full object-cover object-top select-none pointer-events-auto ${
-                  isPhotoHovered ? 'is-revealed' : ''
+                  isPhotoHovered ? "is-revealed" : ""
                 }`}
               />
             ) : (
               /* Fallback if image fails to load */
               <div
                 className="absolute inset-0 p-6 flex flex-col justify-center items-center text-center"
-                style={{ background: 'var(--surface-2)' }}
+                style={{ background: "var(--surface-2)" }}
               >
                 <div
                   className="w-20 h-20 rounded-2xl grid place-items-center mb-3 shadow-inner"
                   style={{
-                    background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)',
-                    color: '#ffffff',
+                    background:
+                      "linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)",
+                    color: "#ffffff",
                   }}
                 >
-                  <span className="font-serif-italic text-[32px] font-bold">HP</span>
+                  <span className="font-serif-italic text-[32px] font-bold">
+                    HP
+                  </span>
                 </div>
-                <div className="text-[17px] font-semibold text-[var(--text)]">Haripriyan</div>
+                <div className="text-[17px] font-semibold text-[var(--text)]">
+                  Haripriyan
+                </div>
                 <div className="text-[12px] font-mono text-[var(--accent)] mt-0.5">
                   Full Stack Developer Intern
                 </div>
@@ -214,7 +243,7 @@ export default function Hero({ onOpenResume }) {
 
             {/* Subtle Art-Directed Color Shade Overlay (reveals natural photograph on hover) */}
             <div
-              className={`portrait-shade ${isPhotoHovered ? 'is-revealed' : ''}`}
+              className={`portrait-shade ${isPhotoHovered ? "is-revealed" : ""}`}
               aria-hidden="true"
             />
 
@@ -222,7 +251,7 @@ export default function Hero({ onOpenResume }) {
             <div
               className="absolute inset-0 pointer-events-none z-[3]"
               style={{
-                background: 'var(--portrait-bottom-gradient)',
+                background: "var(--portrait-bottom-gradient)",
               }}
             />
 
@@ -234,7 +263,7 @@ export default function Hero({ onOpenResume }) {
               >
                 <div
                   className="font-mono uppercase tracking-[0.09em] text-[9.5px] font-medium"
-                  style={{ color: 'var(--text-mute)' }}
+                  style={{ color: "var(--text-mute)" }}
                 >
                   CURRENTLY
                 </div>
