@@ -214,9 +214,7 @@ body {
 /* ==========================================================================
    Global Content Spotlight — Unified interactive color effect across all cards
    ========================================================================== */
-.spotlight-card {
-  /* Does not override position: preserves element's own positioning (sticky / relative / absolute) */
-}
+/* .spotlight-card intentionally avoids setting position so each card keeps its own positioning (sticky / relative / absolute) */
 
 .spotlight-card::before {
   content: "";
@@ -526,13 +524,13 @@ body {
 
 .project-card:hover,
 .project-card:focus-within {
-  border-color: rgba(124, 58, 237, 0.35);
+  border-color: rgba(124, 58, 237, 0.35) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .dark .project-card:hover,
 .dark .project-card:focus-within {
-  border-color: rgba(167, 139, 250, 0.35);
+  border-color: rgba(167, 139, 250, 0.35) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -748,6 +746,9 @@ body {
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
@@ -779,8 +780,8 @@ body {
   background: var(--meta-bg);
   border: 1px solid var(--meta-border);
   box-shadow: var(--meta-shadow);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   position: relative;
   z-index: 10;
   transition:
