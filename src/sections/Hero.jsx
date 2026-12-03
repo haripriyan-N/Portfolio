@@ -182,7 +182,7 @@ export default function Hero({ onOpenResume }) {
                 width={360}
                 height={360}
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 onError={() => setImageError(true)}
                 onMouseEnter={() => setIsPhotoHovered(true)}
                 onMouseLeave={() => setIsPhotoHovered(false)}
