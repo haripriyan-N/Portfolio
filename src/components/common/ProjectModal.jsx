@@ -141,7 +141,8 @@ export default function ProjectModal({ project, isOpen, onClose, triggerEl }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} live preview`}
+                title={project.liveLabel || `${project.title} live preview`}
+                aria-label={project.liveAriaLabel || `${project.title} live preview`}
                 className="w-8 h-8 rounded-xl grid place-items-center transition-colors border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--surface-2)',
@@ -240,6 +241,8 @@ export default function ProjectModal({ project, isOpen, onClose, triggerEl }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={project.liveLabel || undefined}
+                  aria-label={project.liveAriaLabel || undefined}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   style={{
                     background: 'var(--text)',
@@ -247,7 +250,7 @@ export default function ProjectModal({ project, isOpen, onClose, triggerEl }) {
                   }}
                 >
                   <ExternalLink size={14} />
-                  <span>Visit Live Project</span>
+                  <span>{project.liveLabel || 'Visit Live Project'}</span>
                 </a>
               )}
               {hasGithub && (

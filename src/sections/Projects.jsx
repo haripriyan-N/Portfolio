@@ -63,6 +63,9 @@ export default function Projects({ onSelectProject }) {
   };
 
   const handleKeyDown = (project, e) => {
+    // Allow keyboard activation on nested anchor links without opening the card modal
+    if (e.target.closest("a")) return;
+
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       const triggerEl = cardRefs.current[project.id];
@@ -265,7 +268,8 @@ export default function Projects({ onSelectProject }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        aria-label={`${project.title} live demonstration`}
+                        title={project.liveLabel || `${project.title} live demonstration`}
+                        aria-label={project.liveAriaLabel || `${project.title} live demonstration`}
                         className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl grid place-items-center transition-all duration-200 border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         style={{
                           background: "var(--surface-2)",
