@@ -322,6 +322,8 @@ export default function Projects({ onSelectProject }) {
                         <>
                           <img
                             src={project.image}
+                            srcSet={project.imageSrcSet}
+                            sizes={project.imageSizes}
                             alt={`${project.title} — web application preview`}
                             width={640}
                             height={400}

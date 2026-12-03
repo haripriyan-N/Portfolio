@@ -2,6 +2,8 @@
  * Portfolio Site Configuration & Content
  * All content is centralized here for easy maintenance and zero fabricated data.
  */
+import hariPortrait360 from '../assets/hari-360.webp';
+import hariPortrait540 from '../assets/hari-540.webp';
 import hariPortrait from '../assets/hari.webp';
 import vayzoDashboardImg from '../assets/vayzo-dashboard.webp';
 import promptCollectionImg from '../assets/prompt-collection.webp';
@@ -17,6 +19,8 @@ export const siteConfig = {
   resumeUrl: "/resume.pdf",
   hasResumeAsset: true,
   portraitImage: hariPortrait,
+  portraitSrcSet: `${hariPortrait360} 360w, ${hariPortrait540} 540w, ${hariPortrait} 720w`,
+  portraitSizes: "(max-width: 407px) calc(100vw - 48px), 358px",
   bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
 
   socials: {
@@ -110,6 +114,9 @@ export const siteConfig = {
       githubUrl: "https://github.com/haripriyan-N/Vayzo_Project",
       liveUrl: "",
       image: vayzoDashboardImg,
+      imageSrcSet: `${vayzoDashboardImg} 680w`,
+      imageSizes:
+        "(max-width: 639px) calc(100vw - 100px), (max-width: 767px) calc(100vw - 108px), (max-width: 967px) calc((100vw - 142px) * 0.4167), 342px",
       gradient: "from-violet-500 to-indigo-600",
       features: [
         "Real-time operational dashboard for tracking orders, dispatches, and delivery status",

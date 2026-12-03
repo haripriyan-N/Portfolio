@@ -1,7 +1,11 @@
 import React, { useState, useRef, lazy, Suspense } from 'react';
 import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import hariPortrait360 from '../assets/hari-360.webp';
+import hariPortrait540 from '../assets/hari-540.webp';
 import hariPortrait from '../assets/hari.webp';
+
+const HERO_PORTRAIT_SIZES = '(max-width: 407px) calc(100vw - 48px), 358px';
 
 const ResumeModal = lazy(() => import('../components/common/ResumeModal'));
 
@@ -169,6 +173,11 @@ export default function Hero({ onOpenResume }) {
             {!imageError ? (
               <img
                 src={siteConfig.portraitImage || hariPortrait}
+                srcSet={
+                  siteConfig.portraitSrcSet ||
+                  `${hariPortrait360} 360w, ${hariPortrait540} 540w, ${hariPortrait} 720w`
+                }
+                sizes={siteConfig.portraitSizes || HERO_PORTRAIT_SIZES}
                 alt={`${siteConfig.name} N — Full Stack Developer`}
                 width={360}
                 height={360}
