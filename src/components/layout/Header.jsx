@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Sun,
   Moon,
@@ -22,7 +22,9 @@ const MOBILE_NAV_ICONS = {
   experience: BriefcaseBusiness,
 };
 
-export default function Header({ isHidden = false }) {
+const SECTION_IDS = ['home', 'about', 'impact', 'projects', 'skills', 'experience', 'contact'];
+
+export default function Header({ isHidden = false, hasHandledInitialHashRef = null }) {
   if (isHidden) return null;
 
   const { theme, toggleTheme } = useTheme();
@@ -33,6 +35,8 @@ export default function Header({ isHidden = false }) {
   const mobileLinkRefs = useRef({});
   const navRef = useRef(null);
   const mobileNavRef = useRef(null);
+  const localInitialHashRef = useRef(false);
+  const initialHashHandledRef = hasHandledInitialHashRef || localInitialHashRef;
   const [capsuleStyle, setCapsuleStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [mobileCapsuleStyle, setMobileCapsuleStyle] = useState({
     left: 0,
@@ -56,11 +60,43 @@ export default function Header({ isHidden = false }) {
   const isClickScrollingRef = useRef(false);
   const clickTimeoutRef = useRef(null);
 
+  const scrollToSection = useCallback((targetId, { instant = false } = {}) => {
+    const element = document.getElementById(targetId);
+    if (!element) return false;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const behavior = instant || prefersReducedMotion ? 'instant' : 'smooth';
+
+    isClickScrollingRef.current = true;
+    setActiveSection(targetId);
+
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    clickTimeoutRef.current = setTimeout(
+      () => {
+        isClickScrollingRef.current = false;
+      },
+      behavior === 'instant' ? 60 : 900,
+    );
+
+    const headerOffset = 70;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    window.scrollTo({
+      top: targetId === 'home' ? 0 : Math.max(0, offsetPosition),
+      behavior,
+    });
+
+    return true;
+  }, []);
+
   // Active section tracking — single reliable source of truth
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'impact', 'projects', 'skills', 'experience', 'contact'];
-
     let ticking = false;
+    let initialScrollRafId = null;
+    let sectionObserver = null;
+    let popStateHandledInTask = false;
 
     const updateActiveSection = () => {
       const scrollY = window.scrollY;
@@ -90,7 +126,7 @@ export default function Header({ isHidden = false }) {
 
       // 3. Middle sections: find the section intersecting the 120px reading threshold
       const readingLine = 120;
-      for (const id of sectionIds) {
+      for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
@@ -111,7 +147,66 @@ export default function Header({ isHidden = false }) {
       }
     };
 
+    const handlePopState = (e) => {
+      if (e?.state?.projectModal) return;
+      popStateHandledInTask = true;
+      Promise.resolve().then(() => {
+        popStateHandledInTask = false;
+      });
+      const targetId = window.location.hash.replace(/^#/, '') || 'home';
+      if (SECTION_IDS.includes(targetId)) {
+        scrollToSection(targetId);
+      }
+    };
+
+    const handleHashChange = () => {
+      if (popStateHandledInTask || window.history.state?.projectModal) return;
+      const targetId = window.location.hash.replace(/^#/, '');
+      if (SECTION_IDS.includes(targetId)) {
+        scrollToSection(targetId);
+      }
+    };
+
+    const rawInitialId = window.location.hash.replace(/^#/, '');
+    const shouldScrollInitialHash =
+      !initialHashHandledRef.current &&
+      !window.history.state?.projectModal &&
+      SECTION_IDS.includes(rawInitialId);
+
+    if (shouldScrollInitialHash) {
+      isClickScrollingRef.current = true;
+      setActiveSection(rawInitialId);
+
+      const attemptInitialHashScroll = () => {
+        if (initialHashHandledRef.current) return true;
+        if (scrollToSection(rawInitialId, { instant: true })) {
+          initialHashHandledRef.current = true;
+          return true;
+        }
+        return false;
+      };
+
+      initialScrollRafId = window.requestAnimationFrame(() => {
+        if (!attemptInitialHashScroll()) {
+          sectionObserver = new MutationObserver(() => {
+            if (attemptInitialHashScroll()) {
+              sectionObserver?.disconnect();
+              sectionObserver = null;
+            }
+          });
+          sectionObserver.observe(document.body, {
+            childList: true,
+            subtree: true,
+          });
+        }
+      });
+    } else if (!initialHashHandledRef.current) {
+      initialHashHandledRef.current = true;
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
     updateActiveSection();
 
     // Release click scroll lock if user manually touches or scrolls wheel
@@ -122,12 +217,16 @@ export default function Header({ isHidden = false }) {
     window.addEventListener('touchstart', handleManualScrollInput, { passive: true });
 
     return () => {
+      if (initialScrollRafId !== null) window.cancelAnimationFrame(initialScrollRafId);
+      sectionObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
       window.removeEventListener('wheel', handleManualScrollInput);
       window.removeEventListener('touchstart', handleManualScrollInput);
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     };
-  }, []);
+  }, [scrollToSection, initialHashHandledRef]);
 
   // Update sliding active capsule position whenever activeSection or window size changes
   useEffect(() => {
@@ -204,24 +303,12 @@ export default function Header({ isHidden = false }) {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      isClickScrollingRef.current = true;
-      setActiveSection(targetId);
-
-      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
-      clickTimeoutRef.current = setTimeout(() => {
-        isClickScrollingRef.current = false;
-      }, 900);
-
-      const headerOffset = 70;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: targetId === 'home' ? 0 : Math.max(0, offsetPosition),
-        behavior: 'smooth',
-      });
+    const targetId = href.replace(/^#/, '');
+    if (scrollToSection(targetId)) {
+      const targetHash = `#${targetId}`;
+      if (window.location.hash !== targetHash) {
+        window.history.pushState({ section: targetId, inAppNav: true }, '', targetHash);
+      }
     }
   };
 

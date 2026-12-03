@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, lazy, Suspense } from "react";
+import React, { useEffect, useState, useRef, useCallback, lazy, Suspense } from "react";
 import { ThemeProvider } from "./hooks/useTheme";
 import ScrollProgress from "./components/layout/ScrollProgress";
 import Header from "./components/layout/Header";
@@ -22,8 +22,114 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const resumeTriggerRef = useRef(null);
+  const selectedProjectRef = useRef(null);
+  const isClosingModalViaHistoryRef = useRef(false);
+  const hasHandledInitialHashRef = useRef(false);
 
   const isAnyModalOpen = isResumeOpen || Boolean(selectedProject);
+
+  const syncSelectedProject = useCallback((nextSelection) => {
+    selectedProjectRef.current = nextSelection;
+    setSelectedProject(nextSelection);
+  }, []);
+
+  const handleOpenProject = useCallback(
+    (project, triggerEl) => {
+      if (!project || selectedProjectRef.current) return;
+
+      if (typeof window !== "undefined") {
+        const currentHash = window.location.hash;
+        const hasInAppNav = Boolean(window.history.state?.inAppNav);
+
+        if (!hasInAppNav) {
+          const baseUrl =
+            !currentHash || currentHash === "#home" ? window.location.href : "#home";
+          window.history.replaceState(
+            { section: "home", inAppNav: true },
+            "",
+            baseUrl,
+          );
+          window.history.pushState(
+            { section: "projects", inAppNav: true },
+            "",
+            "#projects",
+          );
+        } else if (currentHash === "#home" || !currentHash) {
+          window.history.pushState(
+            { section: "projects", inAppNav: true },
+            "",
+            "#projects",
+          );
+        }
+
+        const modalHash =
+          window.location.hash && window.location.hash !== "#home"
+            ? window.location.hash
+            : "#projects";
+
+        window.history.pushState(
+          {
+            ...(window.history.state || {}),
+            section: modalHash.replace(/^#/, ""),
+            inAppNav: true,
+            projectModal: project.id,
+          },
+          "",
+          modalHash,
+        );
+      }
+
+      isClosingModalViaHistoryRef.current = false;
+      syncSelectedProject({ project, triggerEl });
+    },
+    [syncSelectedProject],
+  );
+
+  const handleCloseProject = useCallback(() => {
+    if (!selectedProjectRef.current || isClosingModalViaHistoryRef.current) {
+      return;
+    }
+
+    if (typeof window !== "undefined" && window.history.state?.projectModal) {
+      isClosingModalViaHistoryRef.current = true;
+      window.history.back();
+      return;
+    }
+
+    syncSelectedProject(null);
+  }, [syncSelectedProject]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handlePopState = (e) => {
+      const modalProjectId = e.state?.projectModal;
+
+      if (modalProjectId) {
+        const matchedProject = (siteConfig.projects || []).find(
+          (item) => item.id === modalProjectId,
+        );
+        if (matchedProject) {
+          isClosingModalViaHistoryRef.current = false;
+          syncSelectedProject({
+            project: matchedProject,
+            triggerEl: null,
+          });
+          return;
+        }
+      }
+
+      if (selectedProjectRef.current || isClosingModalViaHistoryRef.current) {
+        isClosingModalViaHistoryRef.current = false;
+        syncSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [syncSelectedProject]);
 
   const handleOpenResume = (buttonRef) => {
     if (buttonRef?.current) {
@@ -161,18 +267,19 @@ export default function App() {
       <ScrollProgress />
 
       {/* Floating Pill Sticky Navigation Header (Completely hidden while any modal is open) */}
-      {!isAnyModalOpen && <Header isHidden={isAnyModalOpen} />}
+      {!isAnyModalOpen && (
+        <Header
+          isHidden={isAnyModalOpen}
+          hasHandledInitialHashRef={hasHandledInitialHashRef}
+        />
+      )}
 
       {/* Main Portfolio Sections */}
       <main className="mx-auto w-full max-w-[1240px] px-6 lg:px-10 relative z-10">
         <Hero onOpenResume={handleOpenResume} />
         <About />
         <Impact />
-        <Projects
-          onSelectProject={(project, triggerEl) =>
-            setSelectedProject({ project, triggerEl })
-          }
-        />
+        <Projects onSelectProject={handleOpenProject} />
         <Skills />
         <Experience />
         <Contact />
@@ -203,7 +310,7 @@ export default function App() {
           <ProjectModal
             project={selectedProject?.project}
             isOpen={Boolean(selectedProject)}
-            onClose={() => setSelectedProject(null)}
+            onClose={handleCloseProject}
             triggerEl={selectedProject?.triggerEl}
           />
         </Suspense>
