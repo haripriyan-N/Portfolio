@@ -5,8 +5,6 @@
 import hariPortrait360 from '../assets/hari-360.webp';
 import hariPortrait540 from '../assets/hari-540.webp';
 import hariPortrait from '../assets/hari.webp';
-import vayzoDashboardImg from '../assets/vayzo-dashboard.webp';
-import promptCollectionImg from '../assets/prompt-collection.webp';
 import companyLogo from '../assets/Company.webp';
 
 export const siteConfig = {
@@ -115,10 +113,6 @@ export const siteConfig = {
       liveUrl: "https://vayzo.in/",
       liveLabel: "Visit VAYZO Website",
       liveAriaLabel: "Visit the public VAYZO website (opens in a new tab)",
-      image: vayzoDashboardImg,
-      imageSrcSet: `${vayzoDashboardImg} 680w`,
-      imageSizes:
-        "(max-width: 639px) calc(100vw - 100px), (max-width: 767px) calc(100vw - 108px), (max-width: 967px) calc((100vw - 142px) * 0.4167), 342px",
       gradient: "from-violet-500 to-indigo-600",
       features: [
         "Developed reusable React UI components and responsive Tailwind CSS layouts.",
@@ -169,8 +163,6 @@ export const siteConfig = {
       liveUrl: "https://techcess.in/prompt/",
       liveLabel: "Visit Prompt Collection",
       liveAriaLabel: "Visit Prompt Collection website (opens in a new tab)",
-      image: promptCollectionImg,
-      imageFit: "contain",
       gradient: "from-blue-500 to-emerald-500",
       features: [
         "Developed the complete website using HTML, CSS, JavaScript, and PHP.",
