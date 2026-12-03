@@ -40,7 +40,7 @@ export default function Hero({ onOpenResume }) {
           </div>
 
           {/* Hero Headline */}
-          <h1 className="order-2 md:order-none hero-enter hero-delay-1 mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
+          <h1 className="order-2 md:order-none mt-7 text-[clamp(36px,4.8vw,80px)] leading-[1.06] tracking-[-0.035em] font-bold">
             Building{' '}
             <span className="font-serif-italic text-gradient">modern web applications</span>{' '}
             from frontend to backend.
@@ -133,7 +133,7 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         {/* Right Column: Portrait Card with Subtle Color Reveal & Floating Badges */}
-        <div className="order-3 md:order-none mt-8 md:mt-0 hero-enter hero-delay-2 portrait-card relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
+        <div className="order-3 md:order-none mt-8 md:mt-0 portrait-card relative justify-self-center lg:justify-self-end w-full max-w-[360px] aspect-square">
           {/* Badge A — Role (Upper area) */}
           <div className="hero-enter hero-delay-3 absolute z-20 -top-3.5 -right-3 pointer-events-none">
             <div
