@@ -325,7 +325,11 @@ export default function Projects({ onSelectProject }) {
                             alt={`${project.title} — web application preview`}
                             width={640}
                             height={400}
-                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            className={`w-full h-full ${
+                              project.imageFit === "contain"
+                                ? "object-contain"
+                                : "object-cover"
+                            } object-top transition-transform duration-500 group-hover:scale-105`}
                             loading="lazy"
                             decoding="async"
                           />

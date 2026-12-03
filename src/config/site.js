@@ -2,6 +2,10 @@
  * Portfolio Site Configuration & Content
  * All content is centralized here for easy maintenance and zero fabricated data.
  */
+import hariPortrait from '../assets/hari.webp';
+import vayzoDashboardImg from '../assets/vayzo-dashboard.webp';
+import promptCollectionImg from '../assets/prompt-collection.webp';
+import companyLogo from '../assets/Company.webp';
 
 export const siteConfig = {
   name: "Haripriyan",
@@ -12,7 +16,7 @@ export const siteConfig = {
   status: "Available for new opportunities",
   resumeUrl: "/resume.pdf",
   hasResumeAsset: true,
-  portraitImage: "/hari.jpg",
+  portraitImage: hariPortrait,
   bio: "Full Stack Developer Intern at Techcess Infotech Solutions, building modern web applications from responsive React interfaces to backend APIs and database integrations.",
 
   socials: {
@@ -105,7 +109,7 @@ export const siteConfig = {
       ],
       githubUrl: "https://github.com/haripriyan-N/Vayzo_Project",
       liveUrl: "",
-      image: "/vayzo-dashboard.jpeg",
+      image: vayzoDashboardImg,
       gradient: "from-violet-500 to-indigo-600",
       features: [
         "Real-time operational dashboard for tracking orders, dispatches, and delivery status",
@@ -152,7 +156,8 @@ export const siteConfig = {
       ],
       githubUrl: "",
       liveUrl: "",
-      image: "/prompt-collection.png",
+      image: promptCollectionImg,
+      imageFit: "contain",
       gradient: "from-blue-500 to-emerald-500",
       features: [
         "Categorized directory covering multiple creative prompt genres",
@@ -259,7 +264,7 @@ export const siteConfig = {
       description:
         "Working on modern web applications across frontend development, backend APIs, and database integrations. Contributing to application features, responsive interfaces, and development workflows while improving code quality and practical problem-solving skills.",
       tags: ["React", "JavaScript", "Tailwind CSS", "PHP", "SQL", "Git"],
-      logo: "/Company.jpeg",
+      logo: companyLogo,
     },
     {
       id: "techcess-intern",
@@ -270,7 +275,7 @@ export const siteConfig = {
       description:
         "Gained hands-on experience in full-stack web development by building responsive user interfaces, learning backend development, working with databases, and understanding the software development lifecycle through practical tasks and projects.",
       tags: ["HTML", "CSS", "JavaScript", "React", "PHP", "SQL"],
-      logo: "/Company.jpeg",
+      logo: companyLogo,
     },
   ],
 

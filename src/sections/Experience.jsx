@@ -1,12 +1,13 @@
 import React, { useRef, useState, useEffect } from "react";
 import { siteConfig } from "../config/site";
+import companyLogo from "../assets/Company.webp";
 
 /**
  * Company Logo with graceful fallback
- * Displays /Company.jpeg for Techcess Infotech Solutions with crisp sizing and error handling
+ * Displays Techcess Infotech Solutions logo with crisp sizing and error handling
  */
 function CompanyLogo({
-  src = "/Company.jpeg",
+  src = companyLogo,
   alt = "Techcess Infotech Solutions logo",
 }) {
   const [hasError, setHasError] = useState(false);

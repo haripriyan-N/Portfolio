@@ -17,7 +17,25 @@
       ]
     },
     {
-      "source": "/(.*\\.(?:jpg|jpeg|png|svg|webp|pdf))",
+      "source": "/(.*\\.(?:jpg|jpeg|png|webp|ico))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.svg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/resume.pdf",
       "headers": [
         {
           "key": "Cache-Control",

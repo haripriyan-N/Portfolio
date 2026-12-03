@@ -1,6 +1,7 @@
 import React, { useState, useRef, lazy, Suspense } from 'react';
 import { ArrowRight, Github, Linkedin, Mail, MapPin, FileText } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import hariPortrait from '../assets/hari.webp';
 
 const ResumeModal = lazy(() => import('../components/common/ResumeModal'));
 
@@ -167,7 +168,7 @@ export default function Hero({ onOpenResume }) {
             {/* Real Portrait Image with graceful fallback */}
             {!imageError ? (
               <img
-                src={siteConfig.portraitImage || '/hari.jpg'}
+                src={siteConfig.portraitImage || hariPortrait}
                 alt={`${siteConfig.name} N — Full Stack Developer`}
                 width={360}
                 height={360}
