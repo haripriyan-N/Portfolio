@@ -32,6 +32,7 @@ export default function Header({ isHidden = false }) {
   const linkRefs = useRef({});
   const mobileLinkRefs = useRef({});
   const navRef = useRef(null);
+  const mobileNavRef = useRef(null);
   const [capsuleStyle, setCapsuleStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [mobileCapsuleStyle, setMobileCapsuleStyle] = useState({
     left: 0,
@@ -39,6 +40,17 @@ export default function Header({ isHidden = false }) {
     width: 0,
     height: 0,
     opacity: 0,
+  });
+  const [hoveredMobileId, setHoveredMobileId] = useState(null);
+  const [mobileHoverState, setMobileHoverState] = useState({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    centerX: 0,
+    visible: false,
+    glide: false,
+    label: '',
   });
 
   const isClickScrollingRef = useRef(false);
@@ -158,6 +170,37 @@ export default function Header({ isHidden = false }) {
       window.removeEventListener('resize', updateCapsule);
     };
   }, [activeSection]);
+
+  const updateMobileHoverHighlight = (sectionId, label) => {
+    const el = mobileLinkRefs.current[sectionId];
+    const navEl = mobileNavRef.current;
+    if (!el || !navEl || el.offsetWidth === 0) return;
+
+    const navWidth = navEl.clientWidth;
+    const rawCenterX = el.offsetLeft + el.offsetWidth / 2 - navEl.scrollLeft;
+    const minInset = Math.min(34, navWidth / 2);
+    const clampedCenterX = Math.max(minInset, Math.min(navWidth - minInset, rawCenterX));
+
+    setHoveredMobileId(sectionId);
+    setMobileHoverState((prev) => ({
+      left: el.offsetLeft,
+      top: el.offsetTop,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+      centerX: clampedCenterX,
+      visible: true,
+      glide: prev.visible,
+      label,
+    }));
+  };
+
+  const clearMobileHoverHighlight = () => {
+    setHoveredMobileId(null);
+    setMobileHoverState((prev) => ({
+      ...prev,
+      visible: false,
+    }));
+  };
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
@@ -309,78 +352,148 @@ export default function Header({ isHidden = false }) {
           bottom: 'calc(0.875rem + env(safe-area-inset-bottom, 0px))',
         }}
       >
-        <nav
-          aria-label="Mobile Navigation"
-          className="relative pointer-events-auto w-[84%] min-[375px]:w-[82%] sm:w-[80%] max-w-[460px] h-[62px] min-[375px]:h-[64px] min-[430px]:h-[66px] flex items-center justify-between px-2.5 min-[375px]:px-3 min-[430px]:px-3.5 py-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
-          style={{
-            background: 'var(--nav-bg)',
-            border: '1px solid var(--border-strong)',
-            boxShadow:
-              theme === 'dark'
-                ? '0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
-                : '0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05)',
-          }}
-        >
-          {/* Sliding Active Indicator Pill with Top-Only Animated Accent Line */}
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-0 pointer-events-none rounded-full z-0 overflow-hidden"
+        <div className="relative pointer-events-auto w-[84%] min-[375px]:w-[82%] sm:w-[80%] max-w-[460px]">
+          <div
+            id="mobile-dock-tooltip"
+            role="tooltip"
+            aria-hidden={!mobileHoverState.visible}
+            className={`mobile-dock-tooltip ${mobileHoverState.visible ? 'is-visible' : ''}`}
             style={{
-              transform: `translate3d(${mobileCapsuleStyle.left}px, ${mobileCapsuleStyle.top}px, 0)`,
-              width: `${mobileCapsuleStyle.width}px`,
-              height: `${mobileCapsuleStyle.height}px`,
-              background: 'var(--surface-2)',
+              transform: `translate3d(${mobileHoverState.centerX}px, 0, 0) translateX(-50%)`,
+              transition: mobileHoverState.glide
+                ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)'
+                : 'none',
+            }}
+          >
+            <span className="mobile-dock-tooltip-inner">{mobileHoverState.label}</span>
+          </div>
+
+          <nav
+            ref={mobileNavRef}
+            aria-label="Mobile Navigation"
+            onPointerLeave={clearMobileHoverHighlight}
+            className="relative w-full h-[62px] min-[375px]:h-[64px] min-[430px]:h-[66px] flex items-center justify-between px-2.5 min-[375px]:px-3 min-[430px]:px-3.5 py-1.5 rounded-full backdrop-blur-xl overflow-x-auto no-scrollbar transition-all duration-300"
+            style={{
+              background: 'var(--nav-bg)',
               border: '1px solid var(--border-strong)',
-              opacity: mobileCapsuleStyle.opacity,
-              transition:
-                'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), width 360ms cubic-bezier(0.22, 1, 0.36, 1), height 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
+              boxShadow:
+                theme === 'dark'
+                  ? '0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                  : '0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05)',
             }}
           >
-            <span key={activeSection} className="mobile-dock-top-line" />
-          </span>
+            {/* Sliding Active Indicator Pill with Top-Only Animated Accent Line */}
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0 pointer-events-none rounded-full z-0 overflow-hidden"
+              style={{
+                transform: `translate3d(${mobileCapsuleStyle.left}px, ${mobileCapsuleStyle.top}px, 0)`,
+                width: `${mobileCapsuleStyle.width}px`,
+                height: `${mobileCapsuleStyle.height}px`,
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border-strong)',
+                opacity: mobileCapsuleStyle.opacity,
+                transition:
+                  'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), width 360ms cubic-bezier(0.22, 1, 0.36, 1), height 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
+              }}
+            >
+              <span key={activeSection} className="mobile-dock-top-line" />
+            </span>
 
-          {siteConfig.navLinks.map((link) => {
-            const sectionId = link.href.replace('#', '');
-            const Icon = MOBILE_NAV_ICONS[sectionId] || House;
-            const isActive = activeSection === sectionId;
+            {/* Smooth Circular Hover / Focus Highlight */}
+            <span
+              aria-hidden="true"
+              className="mobile-dock-hover-pill absolute left-0 top-0 pointer-events-none rounded-full z-0"
+              style={{
+                transform: `translate3d(${mobileHoverState.left}px, ${mobileHoverState.top}px, 0)`,
+                width: `${mobileHoverState.width}px`,
+                height: `${mobileHoverState.height}px`,
+                background: 'var(--mobile-dock-hover)',
+                opacity: mobileHoverState.visible ? 1 : 0,
+                transition: mobileHoverState.glide
+                  ? 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease'
+                  : 'opacity 180ms ease',
+              }}
+            />
 
-            return (
-              <a
-                key={link.label}
-                ref={(el) => {
-                  mobileLinkRefs.current[sectionId] = el;
-                }}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                aria-label={link.label}
-                title={link.label}
-                className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                style={{
-                  color: isActive ? 'var(--accent)' : 'var(--text-dim)',
-                }}
-              >
-                <Icon className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
-              </a>
-            );
-          })}
+            {siteConfig.navLinks.map((link) => {
+              const sectionId = link.href.replace('#', '');
+              const Icon = MOBILE_NAV_ICONS[sectionId] || House;
+              const isActive = activeSection === sectionId;
+              const isHovered = hoveredMobileId === sectionId;
 
-          {/* 7. Contact (Let's talk) */}
-          <a
-            ref={(el) => {
-              mobileLinkRefs.current.contact = el;
-            }}
-            href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
-            aria-label="Contact"
-            title="Contact"
-            className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            style={{
-              color: isContactActive ? 'var(--accent)' : 'var(--text-dim)',
-            }}
-          >
-            <Mail className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
-          </a>
-        </nav>
+              return (
+                <a
+                  key={link.label}
+                  ref={(el) => {
+                    mobileLinkRefs.current[sectionId] = el;
+                  }}
+                  href={link.href}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== 'touch') {
+                      updateMobileHoverHighlight(sectionId, link.label);
+                    }
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches?.(':focus-visible')) {
+                      updateMobileHoverHighlight(sectionId, link.label);
+                    }
+                  }}
+                  onBlur={clearMobileHoverHighlight}
+                  onClick={(e) => {
+                    clearMobileHoverHighlight();
+                    handleNavClick(e, link.href);
+                  }}
+                  aria-label={link.label}
+                  aria-describedby={isHovered && mobileHoverState.visible ? 'mobile-dock-tooltip' : undefined}
+                  className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  style={{
+                    color: isActive ? 'var(--accent)' : isHovered ? 'var(--text)' : 'var(--text-dim)',
+                  }}
+                >
+                  <Icon className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
+                </a>
+              );
+            })}
+
+            {/* 7. Contact (Let's talk) */}
+            <a
+              ref={(el) => {
+                mobileLinkRefs.current.contact = el;
+              }}
+              href="#contact"
+              onPointerEnter={(e) => {
+                if (e.pointerType !== 'touch') {
+                  updateMobileHoverHighlight('contact', 'Contact');
+                }
+              }}
+              onFocus={(e) => {
+                if (e.currentTarget.matches?.(':focus-visible')) {
+                  updateMobileHoverHighlight('contact', 'Contact');
+                }
+              }}
+              onBlur={clearMobileHoverHighlight}
+              onClick={(e) => {
+                clearMobileHoverHighlight();
+                handleNavClick(e, '#contact');
+              }}
+              aria-label="Contact"
+              aria-describedby={
+                hoveredMobileId === 'contact' && mobileHoverState.visible ? 'mobile-dock-tooltip' : undefined
+              }
+              className="relative z-10 grid place-items-center w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 min-[430px]:w-10 min-[430px]:h-10 rounded-full shrink-0 transition-colors duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              style={{
+                color: isContactActive
+                  ? 'var(--accent)'
+                  : hoveredMobileId === 'contact'
+                    ? 'var(--text)'
+                    : 'var(--text-dim)',
+              }}
+            >
+              <Mail className="w-[17px] h-[17px] min-[375px]:w-[18px] min-[375px]:h-[18px]" />
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );

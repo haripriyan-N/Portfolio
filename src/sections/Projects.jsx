@@ -252,13 +252,19 @@ export default function Projects({ onSelectProject }) {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${project.title} source code on GitHub`}
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl grid place-items-center transition-all duration-200 border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="tooltip-trigger w-8 h-8 sm:w-9 sm:h-9 rounded-xl grid place-items-center transition-all duration-200 border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         style={{
                           background: "var(--surface-2)",
                           borderColor: "var(--border)",
                         }}
                       >
                         <Github size={15} />
+                        <span
+                          role="tooltip"
+                          className={`tooltip-bubble ${hasLive ? "tooltip-bubble--top" : "tooltip-bubble--top-right"}`}
+                        >
+                          View Source Code
+                        </span>
                       </a>
                     )}
 
@@ -268,15 +274,17 @@ export default function Projects({ onSelectProject }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        title={project.liveLabel || `${project.title} live demonstration`}
                         aria-label={project.liveAriaLabel || `${project.title} live demonstration`}
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl grid place-items-center transition-all duration-200 border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="tooltip-trigger w-8 h-8 sm:w-9 sm:h-9 rounded-xl grid place-items-center transition-all duration-200 border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         style={{
                           background: "var(--surface-2)",
                           borderColor: "var(--border)",
                         }}
                       >
                         <ExternalLink size={15} />
+                        <span role="tooltip" className="tooltip-bubble tooltip-bubble--top-right">
+                          Visit Live Website
+                        </span>
                       </a>
                     )}
                   </div>

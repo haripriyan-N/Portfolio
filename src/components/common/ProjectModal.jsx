@@ -126,13 +126,16 @@ export default function ProjectModal({ project, isOpen, onClose, triggerEl }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} source code on GitHub`}
-                className="w-8 h-8 rounded-xl grid place-items-center transition-colors border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="tooltip-trigger w-8 h-8 rounded-xl grid place-items-center transition-colors border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--surface-2)',
                   borderColor: 'var(--border)',
                 }}
               >
                 <Github size={15} />
+                <span role="tooltip" className="tooltip-bubble tooltip-bubble--bottom-right">
+                  View Source Code
+                </span>
               </a>
             )}
 
@@ -141,15 +144,17 @@ export default function ProjectModal({ project, isOpen, onClose, triggerEl }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={project.liveLabel || `${project.title} live preview`}
                 aria-label={project.liveAriaLabel || `${project.title} live preview`}
-                className="w-8 h-8 rounded-xl grid place-items-center transition-colors border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="tooltip-trigger w-8 h-8 rounded-xl grid place-items-center transition-colors border text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 style={{
                   background: 'var(--surface-2)',
                   borderColor: 'var(--border)',
                 }}
               >
                 <ExternalLink size={15} />
+                <span role="tooltip" className="tooltip-bubble tooltip-bubble--bottom-right">
+                  Visit Live Website
+                </span>
               </a>
             )}
 

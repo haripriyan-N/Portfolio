@@ -47,6 +47,11 @@
   --info-box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
   --grid-line: rgba(0, 0, 0, 0.04);
+  --tooltip-bg: #18181b;
+  --tooltip-text: #fafafa;
+  --tooltip-border: rgba(255, 255, 255, 0.1);
+  --tooltip-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.24);
+  --mobile-dock-hover: rgba(124, 58, 237, 0.11);
 }
 
 .dark {
@@ -93,6 +98,11 @@
   --info-box-border: rgba(255, 255, 255, 0.1);
   --info-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   --grid-line: rgba(255, 255, 255, 0.02);
+  --tooltip-bg: #1c1c28;
+  --tooltip-text: #ededf2;
+  --tooltip-border: rgba(255, 255, 255, 0.14);
+  --tooltip-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.55);
+  --mobile-dock-hover: rgba(167, 139, 250, 0.15);
 }
 
 html {
@@ -997,6 +1007,119 @@ body {
   outline-offset: 2px;
 }
 
+/* Contextual Tooltips — lightweight opacity + transform only */
+.tooltip-trigger {
+  position: relative;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.35rem 0.625rem;
+  border-radius: 0.5rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  background-color: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border: 1px solid var(--tooltip-border);
+  box-shadow: var(--tooltip-shadow);
+  opacity: 0;
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tooltip-bubble--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate3d(-50%, 5px, 0);
+}
+
+.tooltip-bubble--top-left {
+  bottom: calc(100% + 8px);
+  left: 0;
+  transform: translate3d(0, 5px, 0);
+}
+
+.tooltip-bubble--top-right {
+  bottom: calc(100% + 8px);
+  right: 0;
+  transform: translate3d(0, 5px, 0);
+}
+
+.tooltip-bubble--bottom-right {
+  top: calc(100% + 8px);
+  right: 0;
+  transform: translate3d(0, -5px, 0);
+}
+
+@media (hover: hover) {
+  .tooltip-trigger:hover > .tooltip-bubble {
+    opacity: 1;
+  }
+  .tooltip-trigger:hover > .tooltip-bubble--top {
+    transform: translate3d(-50%, 0, 0);
+  }
+  .tooltip-trigger:hover > .tooltip-bubble--top-left,
+  .tooltip-trigger:hover > .tooltip-bubble--top-right,
+  .tooltip-trigger:hover > .tooltip-bubble--bottom-right {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tooltip-trigger:focus-visible > .tooltip-bubble {
+  opacity: 1;
+}
+
+.tooltip-trigger:focus-visible > .tooltip-bubble--top {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.tooltip-trigger:focus-visible > .tooltip-bubble--top-left,
+.tooltip-trigger:focus-visible > .tooltip-bubble--top-right,
+.tooltip-trigger:focus-visible > .tooltip-bubble--bottom-right {
+  transform: translate3d(0, 0, 0);
+}
+
+.mobile-dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.mobile-dock-tooltip-inner {
+  display: block;
+  white-space: nowrap;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  background-color: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border: 1px solid var(--tooltip-border);
+  box-shadow: var(--tooltip-shadow);
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-dock-tooltip.is-visible .mobile-dock-tooltip-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1006,6 +1129,23 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .tooltip-bubble,
+  .mobile-dock-tooltip,
+  .mobile-dock-tooltip-inner,
+  .mobile-dock-hover-pill {
+    transition: none !important;
+  }
+  .mobile-dock-tooltip-inner {
+    transform: translate3d(0, 0, 0);
+  }
+  .tooltip-bubble--top {
+    transform: translate3d(-50%, 0, 0);
+  }
+  .tooltip-bubble--top-left,
+  .tooltip-bubble--top-right,
+  .tooltip-bubble--bottom-right {
+    transform: translate3d(0, 0, 0);
   }
   .animate-header-enter,
   .animate-mobile-dock-enter {

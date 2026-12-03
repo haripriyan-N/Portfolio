@@ -108,7 +108,8 @@ export default function Hero({ onOpenResume }) {
               ref={resumeButtonRef}
               type="button"
               onClick={handleResumeClick}
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-describedby="hero-resume-tooltip"
+              className="tooltip-trigger group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
                 background: "transparent",
                 border: "1px solid var(--border-strong)",
@@ -121,6 +122,13 @@ export default function Hero({ onOpenResume }) {
                 className="opacity-75 transition-transform group-hover:scale-105"
               />
               <span>View Resume</span>
+              <span
+                id="hero-resume-tooltip"
+                role="tooltip"
+                className="tooltip-bubble tooltip-bubble--top"
+              >
+                View Resume
+              </span>
             </button>
           </div>
 
@@ -131,9 +139,17 @@ export default function Hero({ onOpenResume }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-describedby="hero-github-tooltip"
+              className="tooltip-trigger grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Github size={18} />
+              <span
+                id="hero-github-tooltip"
+                role="tooltip"
+                className="tooltip-bubble tooltip-bubble--top"
+              >
+                GitHub
+              </span>
             </a>
 
             <a
@@ -141,17 +157,33 @@ export default function Hero({ onOpenResume }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-describedby="hero-linkedin-tooltip"
+              className="tooltip-trigger grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Linkedin size={18} />
+              <span
+                id="hero-linkedin-tooltip"
+                role="tooltip"
+                className="tooltip-bubble tooltip-bubble--top"
+              >
+                LinkedIn
+              </span>
             </a>
 
             <a
               href={siteConfig.socials.email}
               aria-label="Send email"
-              className="grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-describedby="hero-email-tooltip"
+              className="tooltip-trigger grid place-items-center w-[42px] h-[42px] rounded-xl text-[18px] bg-transparent border border-[var(--border-strong)] text-[var(--text-dim)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Mail size={18} />
+              <span
+                id="hero-email-tooltip"
+                role="tooltip"
+                className="tooltip-bubble tooltip-bubble--top"
+              >
+                Send Email
+              </span>
             </a>
           </div>
         </div>
@@ -267,8 +299,25 @@ export default function Hero({ onOpenResume }) {
                 >
                   CURRENTLY
                 </div>
-                <div className="text-[13px] font-semibold mt-0.5 text-[var(--text)] truncate">
-                  FSD 1 · Techcess Infotech
+                <div className="flex items-center min-w-0 text-[13px] font-semibold mt-0.5 text-[var(--text)]">
+                  <span
+                    tabIndex={0}
+                    aria-describedby="hero-fsd-tooltip"
+                    className="tooltip-trigger inline-block shrink-0 rounded-sm cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  >
+                    FSD 1
+                    <span
+                      id="hero-fsd-tooltip"
+                      role="tooltip"
+                      className="tooltip-bubble tooltip-bubble--top-left"
+                    >
+                      Full Stack Developer
+                    </span>
+                  </span>
+                  <span className="truncate whitespace-pre">
+                    {" "}
+                    · Techcess Infotech
+                  </span>
                 </div>
               </div>
             </div>
