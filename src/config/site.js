@@ -173,50 +173,6 @@ export const siteConfig = {
         "Built a responsive mobile-friendly interface.",
       ],
     },
-    {
-      id: "my-projects",
-      title: "Developer Coding Repository",
-      badge: "My Projects",
-      description:
-        "A structured collection of hands-on algorithmic implementations, UI experiments, and frontend development exercises.",
-      fullDescription:
-        "A multi-technology repository showcasing development experiments, programming concepts, and web architecture fundamentals documented throughout hands-on engineering practice.",
-      tags: ["HTML5", "CSS3", "JavaScript", "Git"],
-      highlights: [
-        "Modular UI architecture exercises covering CSS Flexbox & Grid",
-        "Vanilla JavaScript DOM manipulation and event lifecycle patterns",
-      ],
-      githubUrl: "https://github.com/haripriyan-N/My_Projects",
-      liveUrl: "",
-      gradient: "from-cyan-500 to-blue-600",
-      features: [
-        "Modular layout exercises demonstrating CSS Flexbox and Grid",
-        "Vanilla JavaScript DOM manipulation and event lifecycle patterns",
-        "Structured directory layout documenting daily development progression",
-      ],
-    },
-    {
-      id: "frontend-practice",
-      title: "Frontend Component Suite",
-      badge: "Frontend",
-      description:
-        "A library of semantic HTML5 and CSS3 interactive interface patterns, layouts, and web components.",
-      fullDescription:
-        "A dedicated frontend repository exploring modern semantic markup, responsive navigation bars, accessible form controls, and CSS animations.",
-      tags: ["HTML5", "CSS3", "Responsive Design"],
-      highlights: [
-        "Semantic HTML5 interface patterns with accessible markup",
-        "Responsive cross-device layouts with custom CSS micro-interactions",
-      ],
-      githubUrl: "https://github.com/haripriyan-N/Frontend",
-      liveUrl: "",
-      gradient: "from-amber-500 to-pink-500",
-      features: [
-        "Accessible UI components crafted with semantic HTML5 elements",
-        "Responsive breakpoints supporting fluid cross-device rendering",
-        "Custom CSS styling and micro-interactions",
-      ],
-    },
   ],
 
   skills: [
